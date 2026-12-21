@@ -2,7 +2,7 @@
 
 ## Regulation chat
 
-![Regulation chat activity](chat-activity.svg)
+![Regulation chat activity](diagrams/activity/svg/chat-activity.svg)
 
 The diagram covers question submission, contextual query preparation, retrieval, evidence review, streaming, citations and usage. It includes invalid input, quota exhaustion, insufficient evidence and interrupted responses.
 
@@ -10,7 +10,7 @@ The flow corresponds to [UC-001 and UC-004](../requirements/use-case-specificati
 
 ## PDF ingestion
 
-![PDF ingestion activity](ingestion-activity.svg)
+![PDF ingestion activity](diagrams/activity/svg/ingestion-activity.svg)
 
 The diagram covers PDF intake, extraction review, chunk validation, embedding, index validation and version activation. An unchanged document reuses its index. Failed or ambiguous processing holds the new version for correction or retry.
 
@@ -18,4 +18,4 @@ The flow corresponds to [FR-001 through FR-008](../requirements/srs-functional-r
 
 ## Editing the diagrams
 
-The [chat source](chat-activity.dot) and [ingestion source](ingestion-activity.dot) use Graphviz DOT. Regenerate the SVG files with the Graphviz `dot` command using the SVG output format. The filled circles mark the start and end, rounded boxes represent activities and diamonds mark decisions.
+The [chat source](diagrams/activity/graphviz/chat-activity.dot) and [ingestion source](diagrams/activity/graphviz/ingestion-activity.dot) use Graphviz DOT. Regenerate the SVG files with the Graphviz `dot` command using the SVG output format. The filled circles mark the start and end, rounded boxes represent activities and diamonds mark decisions.
