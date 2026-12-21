@@ -1,0 +1,51 @@
+digraph IngestionActivity {
+  graph [rankdir=TB, bgcolor="white", pad=0.3, nodesep=0.45, ranksep=0.55,
+         fontname="Arial", fontsize=16, labelloc=t, label="Regulation PDF ingestion activity"];
+  node [shape=box, style="rounded,filled", fillcolor="#eef6fc", color="#32658c",
+        fontcolor="#17324d", fontname="Arial", fontsize=12, margin="0.16,0.10"];
+  edge [color="#526b82", fontcolor="#334e68", fontname="Arial", fontsize=10, arrowsize=0.75];
+  start [shape=circle, label="", width=0.18, height=0.18, fixedsize=true, style=filled, fillcolor="#17324d"];
+  finish [shape=doublecircle, label="", width=0.22, height=0.22, fixedsize=true, style=filled, fillcolor="#17324d"];
+  intake [label="Receive PDF and edition information"];
+  valid [shape=diamond, style=filled, fillcolor="#fff3cf", label="Valid\ninput?"];
+  changed [shape=diamond, style=filled, fillcolor="#fff3cf", label="New or\nchanged?"];
+  reuse [label="Reuse existing index"];
+  extract [label="Extract ordered text, tables and formulas"];
+  usable [shape=diamond, style=filled, fillcolor="#fff3cf", label="Extraction\nusable?"];
+  chunk [label="Assign source spans and create chunks"];
+  validchunk [shape=diamond, style=filled, fillcolor="#fff3cf", label="Chunks and\nmetadata valid?"];
+  embed [label="Generate embeddings within request limits"];
+  indexed [shape=diamond, style=filled, fillcolor="#fff3cf", label="All chunks\nstored?"];
+  verify [label="Validate index counts and source references"];
+  ready [shape=diamond, style=filled, fillcolor="#fff3cf", label="Index\nvalid?"];
+  activate [label="Activate validated document version"];
+  reject [label="Record intake failure", fillcolor="#fff1e8", color="#a35d28"];
+  review [label="Record page issues for review\nor text recognition", fillcolor="#fff1e8", color="#a35d28"];
+  fix [label="Record chunk issues for correction", fillcolor="#fff1e8", color="#a35d28"];
+  pause [label="Record failed chunks and pause\nfor a later retry", fillcolor="#fff1e8", color="#a35d28"];
+  hold [label="Keep new version inactive\nand record validation issues", fillcolor="#fff1e8", color="#a35d28"];
+  start -> intake -> valid;
+  valid -> reject [label="No"];
+  reject -> finish;
+  valid -> changed [label="Yes"];
+  changed -> reuse [label="No"];
+  reuse -> finish;
+  changed -> extract [label="Yes"];
+  extract -> usable;
+  usable -> review [label="No"];
+  review -> finish;
+  usable -> chunk [label="Yes"];
+  chunk -> validchunk;
+  validchunk -> fix [label="No"];
+  fix -> finish;
+  validchunk -> embed [label="Yes"];
+  embed -> indexed;
+  indexed -> pause [label="No"];
+  pause -> finish;
+  indexed -> verify [label="Yes"];
+  verify -> ready;
+  ready -> hold [label="No"];
+  hold -> finish;
+  ready -> activate [label="Yes"];
+  activate -> finish;
+}

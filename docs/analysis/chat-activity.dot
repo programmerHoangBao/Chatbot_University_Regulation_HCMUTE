@@ -1,0 +1,48 @@
+digraph ChatActivity {
+  graph [rankdir=TB, bgcolor="white", pad=0.3, nodesep=0.45, ranksep=0.55,
+         fontname="Arial", fontsize=16, labelloc=t, label="Regulation chat activity"];
+  node [shape=box, style="rounded,filled", fillcolor="#eef6fc", color="#32658c",
+        fontcolor="#17324d", fontname="Arial", fontsize=12, margin="0.16,0.10"];
+  edge [color="#526b82", fontcolor="#334e68", fontname="Arial", fontsize=10, arrowsize=0.75];
+  start [shape=circle, label="", width=0.18, height=0.18, fixedsize=true, style=filled, fillcolor="#17324d"];
+  finish [shape=doublecircle, label="", width=0.22, height=0.22, fixedsize=true, style=filled, fillcolor="#17324d"];
+  submit [label="Submit question"];
+  valid [shape=diamond, style=filled, fillcolor="#fff3cf", label="Valid\nquestion?"];
+  session [label="Locate session and check allowance"];
+  quota [shape=diamond, style=filled, fillcolor="#fff3cf", label="Allowance\navailable?"];
+  context [label="Prepare standalone query\nusing relevant history"];
+  rewrite [shape=diamond, style=filled, fillcolor="#fff3cf", label="Usable\nquery?"];
+  fallback [label="Use original question"];
+  retrieve [label="Embed query and retrieve Top-K chunks"];
+  evidence [shape=diamond, style=filled, fillcolor="#fff3cf", label="Sufficient\nevidence?"];
+  generate [label="Generate and stream answer"];
+  complete [shape=diamond, style=filled, fillcolor="#fff3cf", label="Stream\ncomplete?"];
+  citations [label="Resolve citations and save answer"];
+  usage [label="Record usage and show remaining allowance"];
+  invalid [label="Show input message", fillcolor="#fff1e8", color="#a35d28"];
+  exhausted [label="Show quota exhaustion", fillcolor="#fff1e8", color="#a35d28"];
+  insufficient [label="Explain insufficient evidence", fillcolor="#fff1e8", color="#a35d28"];
+  partial [label="Mark response incomplete\nand record available usage", fillcolor="#fff1e8", color="#a35d28"];
+  start -> submit -> valid;
+  valid -> invalid [label="No"];
+  invalid -> finish;
+  valid -> session [label="Yes"];
+  session -> quota;
+  quota -> exhausted [label="No"];
+  exhausted -> finish;
+  quota -> context [label="Yes"];
+  context -> rewrite;
+  rewrite -> fallback [label="No"];
+  fallback -> retrieve;
+  rewrite -> retrieve [label="Yes"];
+  retrieve -> evidence;
+  evidence -> insufficient [label="No"];
+  insufficient -> usage;
+  evidence -> generate [label="Yes"];
+  generate -> complete;
+  complete -> citations [label="Yes"];
+  citations -> usage;
+  complete -> partial [label="No"];
+  partial -> finish;
+  usage -> finish;
+}
