@@ -1,6 +1,6 @@
 # Use case diagram
 
-![Use case diagram](use-case-diagram.svg)
+![Use case diagram](diagrams/use-case/svg/use-case-diagram.svg)
 
 The system boundary contains the six user-facing use cases described in the [written specifications](../requirements/use-case-specifications.md). Lines show direct actor participation.
 
@@ -12,4 +12,4 @@ The system boundary contains the six user-facing use cases described in the [wri
 
 Administrator chat behavior remains undecided. The diagram shows the documented user-facing flows and leaves internal document processing to the [document processing workflow](document-processing-workflow.md).
 
-The [PlantUML source](use-case-diagram.puml) can be edited to update the diagram. Keep the SVG and actor mapping aligned when use cases change.
+The [PlantUML source](diagrams/use-case/plantuml/use-case-diagram.puml) can be edited to update the diagram. Keep the SVG and actor mapping aligned when use cases change.
