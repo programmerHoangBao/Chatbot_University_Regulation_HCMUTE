@@ -1,1 +1,8 @@
 /outputs
+backend/.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+backend/build/
+backend/dist/
