@@ -6,3 +6,6 @@ __pycache__/
 .pytest_cache/
 backend/build/
 backend/dist/
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
