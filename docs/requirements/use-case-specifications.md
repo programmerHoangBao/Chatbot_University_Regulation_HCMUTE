@@ -160,6 +160,30 @@ These proposed use cases describe the user-facing workflows of the HCMUTE Univer
 
 **Requirements** FR-023, FR-026 through FR-028.
 
+## UC-007 Update account profile
+
+**Actor** Registered user
+
+**Trigger** The user opens the profile screen and requests an update.
+
+**Preconditions** The user is signed in and the account profile is available.
+
+**Main flow**
+
+1. The system displays the current email, username and avatar URL.
+2. The user edits the available profile fields and submits the changes.
+3. The system validates and saves the changes and records the update timestamp.
+4. The interface displays the updated profile and confirms the save.
+
+**Alternative flows**
+
+- Invalid field values are identified so the user can correct them.
+- If saving fails, the interface reports the failure and allows a retry.
+
+**Postconditions** A successful update is reflected in the account profile and its last update timestamp.
+
+**Requirements** FR-018, FR-019, FR-021, FR-022.
+
 ## Review notes
 
 - Confirm whether administrators also use chat and which allowance would apply.
