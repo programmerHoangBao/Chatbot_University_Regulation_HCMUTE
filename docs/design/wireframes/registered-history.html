@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="vi">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>HCMUTE · Conversation history</title><link rel="stylesheet" href="screens.css"></head>
+<body data-page="history" data-states="normal loading error empty quota">
+  <header class="review" id="review" lang="en"></header>
+  <main class="preview-frame"><div class="app">
+    <header class="top"><span class="mark" aria-hidden="true">H</span><div><div class="brand">Trợ lý quy chế HCMUTE</div><div class="sub">Tài khoản đã đăng nhập</div></div><a class="tag" href="registered-account.html">Hồ sơ</a></header>
+    <div class="split">
+      <aside class="sidebar"><a class="primary" href="chat.html">Hội thoại mới</a><h3>Lịch sử</h3>
+        <nav class="nav-list" aria-label="Hội thoại đã lưu">
+          <button type="button" data-view="exam" aria-pressed="true">Điều kiện dự thi <span class="sub">· Hôm nay</span></button>
+          <button type="button" data-view="repeat" aria-pressed="false">Quy định học lại <span class="sub">· Hôm qua</span></button>
+        </nav>
+      </aside>
+      <div class="content">
+        <section data-case="normal">
+          <div class="quota"><strong>Còn 43.000 / 50.000 token</strong><div class="meter" aria-hidden="true"><span></span></div></div>
+          <div data-view-panel="exam"><h2>Điều kiện dự thi</h2><p class="intro">Hội thoại đã lưu · Hôm nay</p>
+            <div class="stack"><article class="bubble user"><strong>Bạn</strong><p>Điều kiện dự thi là gì?</p></article>
+              <article class="bubble"><strong>Trợ lý</strong><p>Câu trả lời minh họa được lưu cùng nguồn trích dẫn.</p>
+                <details><summary class="source">[1] Nguồn minh họa · Điều 2 <small>Phiên bản 1 · Trang 8 · Dòng 4–5</small></summary><p>Đoạn trích minh họa của phiên bản tài liệu.</p></details>
+              </article>
+            </div>
+          </div>
+          <div data-view-panel="repeat" hidden><h2>Quy định học lại</h2><p class="intro">Hội thoại đã lưu · Hôm qua</p>
+            <div class="stack"><article class="bubble user"><strong>Bạn</strong><p>Quy định học lại như thế nào?</p></article><article class="bubble"><strong>Trợ lý</strong><p>Đây là vị trí hiển thị câu trả lời đã lưu.</p></article></div>
+          </div>
+          <form class="composer" data-demo-form data-confirm="Đã minh họa việc tiếp tục hội thoại."><textarea aria-label="Câu hỏi tiếp theo" placeholder="Nhập câu hỏi tiếp theo…" required rows="1"></textarea><button class="primary" type="submit">Gửi</button></form>
+        </section>
+        <div id="state-message" class="notice info" role="status" hidden><p></p><button class="secondary" type="button" data-reset>Quay lại bản mẫu</button></div>
+        <p id="feedback" class="notice info" role="status" hidden></p>
+      </div>
+    </div>
+  </div></main>
+  <script src="screens.js"></script>
+</body></html>
