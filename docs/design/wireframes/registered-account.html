@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="vi">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>HCMUTE · Account</title><link rel="stylesheet" href="screens.css"></head>
+<body data-page="account" data-states="normal loading error empty">
+  <header class="review" id="review" lang="en"></header>
+  <main class="preview-frame"><div class="app">
+    <header class="top"><span class="mark" aria-hidden="true">H</span><div><div class="brand">Trợ lý quy chế HCMUTE</div><div class="sub">Tài khoản</div></div><a class="tag" href="registered-history.html">Lịch sử</a></header>
+    <div class="split">
+      <aside class="sidebar"><h3>Tài khoản</h3><nav class="nav-list" aria-label="Tài khoản"><button data-view="profile" aria-pressed="true">Hồ sơ</button><button data-view="login" aria-pressed="false">Đăng nhập</button><button data-view="register" aria-pressed="false">Đăng ký</button><a href="registered-history.html">Lịch sử hội thoại</a></nav></aside>
+      <div class="content">
+        <section data-case="normal">
+          <div data-view-panel="profile"><h2>Hồ sơ cá nhân</h2><p class="intro">Xem và cập nhật thông tin tài khoản.</p>
+            <form class="card form" data-demo-form data-confirm="Đã lưu thay đổi trong bản mẫu.">
+              <label class="field">Tên hiển thị<input name="username" value="Người dùng mẫu" required></label>
+              <label class="field">Email<input name="email" type="email" value="sinhvien@example.edu" required></label>
+              <label class="field">URL ảnh đại diện <span class="sub">Không bắt buộc</span><input name="avatar" type="url" placeholder="https://example.edu/avatar"></label>
+              <div class="actions"><button class="primary" type="submit">Lưu thay đổi</button><button class="secondary" type="reset">Đặt lại</button></div>
+            </form>
+          </div>
+          <div data-view-panel="login" hidden><h2>Đăng nhập</h2><p class="intro">Tiếp tục với tài khoản đã đăng ký.</p>
+            <form class="card form" data-demo-form data-confirm="Bước đăng nhập được minh họa. Phương thức xác nhận tài khoản sẽ được chọn khi triển khai.">
+              <label class="field">Email<input type="email" name="email" placeholder="Nhập email" required></label>
+              <button class="primary" type="submit">Tiếp tục đăng nhập</button><button class="secondary" type="button" data-view="register" aria-pressed="false">Tạo tài khoản</button>
+            </form>
+          </div>
+          <div data-view-panel="register" hidden><h2>Đăng ký tài khoản</h2><p class="intro">Tạo hồ sơ để lưu lịch sử hội thoại.</p>
+            <form class="card form" data-demo-form data-confirm="Đã xem trước bước đăng ký. Bạn có thể chuyển sang đăng nhập.">
+              <label class="field">Tên hiển thị<input name="username" placeholder="Nhập tên" required></label>
+              <label class="field">Email<input name="email" type="email" placeholder="Nhập email" required></label>
+              <label class="field">URL ảnh đại diện <span class="sub">Không bắt buộc</span><input name="avatar" type="url" placeholder="https://example.edu/avatar"></label>
+              <button class="primary" type="submit">Đăng ký</button>
+            </form>
+          </div>
+        </section>
+        <div id="state-message" class="notice info" role="status" hidden><p></p><button class="secondary" type="button" data-reset>Thử lại</button></div>
+        <p id="feedback" class="notice info" role="status" hidden></p>
+      </div>
+    </div>
+  </div></main>
+  <script src="screens.js"></script>
+</body></html>
