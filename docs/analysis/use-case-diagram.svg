@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" role="img" aria-labelledby="title desc">
+  <title id="title">HCMUTE University Regulations Chatbot use case diagram</title>
+  <desc id="desc">Casual users participate in casual chat and registration. Registered users participate in login, registered chat and conversation history. Administrators review monthly usage.</desc>
+  <defs>
+    <g id="actor" fill="none" stroke="#243b53" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="0" cy="-28" r="12" fill="#ffffff"/>
+      <path d="M0 -16 V18 M-22 -2 H22 M0 18 L-19 45 M0 18 L19 45"/>
+    </g>
+    <style>
+      text { font-family: "Segoe UI", Arial, sans-serif; fill: #17324d; }
+      .association { stroke: #526b82; stroke-width: 2; fill: none; }
+      .case { fill: #eef6fc; stroke: #32658c; stroke-width: 2; }
+      .case-id { font-size: 13px; fill: #426784; }
+      .case-name { font-size: 19px; font-weight: 600; }
+      .actor-name { font-size: 19px; font-weight: 600; }
+    </style>
+  </defs>
+  <rect width="1200" height="760" fill="#ffffff"/>
+  <rect x="290" y="54" width="620" height="670" rx="4" fill="#f8fafc" stroke="#526b82" stroke-width="2"/>
+  <text x="600" y="88" text-anchor="middle" font-size="21" font-weight="700">HCMUTE University Regulations Chatbot</text>
+  <g class="association">
+    <path d="M139 182 L600 145"/>
+    <path d="M139 182 L600 245"/>
+    <path d="M139 456 L600 345"/>
+    <path d="M139 456 L600 445"/>
+    <path d="M139 456 L600 545"/>
+    <path d="M1061 645 L600 645"/>
+  </g>
+  <g>
+    <use href="#actor" x="115" y="174"/>
+    <text class="actor-name" x="115" y="239" text-anchor="middle">Casual user</text>
+    <use href="#actor" x="115" y="448"/>
+    <text class="actor-name" x="115" y="513" text-anchor="middle">Registered user</text>
+    <use href="#actor" x="1085" y="637"/>
+    <text class="actor-name" x="1085" y="702" text-anchor="middle">Administrator</text>
+  </g>
+  <g text-anchor="middle">
+    <ellipse class="case" cx="600" cy="145" rx="185" ry="36"/>
+    <text class="case-id" x="600" y="138">UC-001</text>
+    <text class="case-name" x="600" y="161">Casual chat</text>
+    <ellipse class="case" cx="600" cy="245" rx="185" ry="36"/>
+    <text class="case-id" x="600" y="238">UC-002</text>
+    <text class="case-name" x="600" y="261">Register an account</text>
+    <ellipse class="case" cx="600" cy="345" rx="185" ry="36"/>
+    <text class="case-id" x="600" y="338">UC-003</text>
+    <text class="case-name" x="600" y="361">Log in</text>
+    <ellipse class="case" cx="600" cy="445" rx="185" ry="36"/>
+    <text class="case-id" x="600" y="438">UC-004</text>
+    <text class="case-name" x="600" y="461">Registered chat</text>
+    <ellipse class="case" cx="600" cy="545" rx="185" ry="36"/>
+    <text class="case-id" x="600" y="538">UC-005</text>
+    <text class="case-name" x="600" y="561">Reopen conversation history</text>
+    <ellipse class="case" cx="600" cy="645" rx="185" ry="36"/>
+    <text class="case-id" x="600" y="638">UC-006</text>
+    <text class="case-name" x="600" y="661">Review monthly usage</text>
+  </g>
+</svg>
