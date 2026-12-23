@@ -17,3 +17,9 @@ Open [the health endpoint](http://127.0.0.1:8000/api/v1/health) to confirm the A
 On macOS or Linux, create the environment with `python3 -m venv backend/.venv` and use `./.venv/bin/python` for the commands after entering `backend`.
 
 The health response indicates that the application process is responding. Database connectivity and model availability are not checked by this initial endpoint.
+
+## Service contracts
+
+Reusable typed records for document blocks, chunks, retrieval results, messages, citations, and usage events are defined in `src/hcmute_backend/contracts.py`. They validate source references, retrieval limits, and usage ownership while remaining independent of API routes and database persistence.
+
+Cross-component JSON examples are in `examples/service_contracts.json`. The sample values are synthetic and do not describe an actual HCMUTE regulation.
