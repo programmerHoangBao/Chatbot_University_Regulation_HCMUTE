@@ -1,6 +1,46 @@
-# Project Instructions
+# 1. Project Instructions
 
-## 1. Project Context
+# Table of Contents
+
+- [1. Project Instructions](#1-project-instructions)
+  - [1.1. Project Context](#11-project-context)
+  - [1.2. General Working Principles](#12-general-working-principles)
+    - [1.2.1. Source of Truth](#121-source-of-truth)
+  - [1.3. Technology and Architecture Guidelines](#13-technology-and-architecture-guidelines)
+    - [1.3.1. RAG and AI Engineering Guidelines](#131-rag-and-ai-engineering-guidelines)
+  - [1.4. Coding Standards](#14-coding-standards)
+    - [1.4.1. General](#141-general)
+    - [1.4.2. Configuration and Secrets](#142-configuration-and-secrets)
+    - [1.4.3. Database](#143-database)
+    - [1.4.4. API Development](#144-api-development)
+    - [1.4.5. Frontend Development](#145-frontend-development)
+  - [1.5. Task Management Rules](#15-task-management-rules)
+    - [1.5.1. Task Status](#151-task-status)
+    - [1.5.2. Before Starting a Task](#152-before-starting-a-task)
+    - [1.5.3. During Implementation](#153-during-implementation)
+    - [1.5.4. Completing a Task](#154-completing-a-task)
+  - [1.6. Git and GitHub Workflow](#16-git-and-github-workflow)
+    - [1.6.1. Step 1. Inspect the Working Directory](#161-step-1-inspect-the-working-directory)
+    - [1.6.2. Step 2. Synchronize the Main Branch](#162-step-2-synchronize-the-main-branch)
+    - [1.6.3. Step 3. Create a Task Branch](#163-step-3-create-a-task-branch)
+    - [1.6.4. Step 4. Implement the Task](#164-step-4-implement-the-task)
+    - [1.6.5. Step 5. Verify the Implementation](#165-step-5-verify-the-implementation)
+    - [1.6.6. Step 6. Stage and Commit Changes](#166-step-6-stage-and-commit-changes)
+    - [1.6.7. Step 7. Push the Branch](#167-step-7-push-the-branch)
+    - [1.6.8. Step 8. Create a Pull Request](#168-step-8-create-a-pull-request)
+    - [1.6.9. Step 9. Review and Merge](#169-step-9-review-and-merge)
+    - [1.6.10. Step 10. Update Task Status and Clean Up](#1610-step-10-update-task-status-and-clean-up)
+    - [1.6.11. Git Commit Management for Previously Completed Tasks](#1611-git-commit-management-for-previously-completed-tasks)
+      - [1.6.11.1. Core Principle](#16111-core-principle)
+      - [1.6.11.2. Commit Requirements](#16112-commit-requirements)
+      - [1.6.11.3. Multiple Previous Tasks Example](#16113-multiple-previous-tasks-example)
+      - [1.6.11.4. Task Attribution](#16114-task-attribution)
+      - [1.6.11.5. Git Workflow Integration](#16115-git-workflow-integration)
+  - [1.7. Documentation Guidelines](#17-documentation-guidelines)
+  - [1.8. Security and Reliability](#18-security-and-reliability)
+  - [1.9. Final Task Report](#19-final-task-report)
+
+## 1.1. Project Context
 
 This repository contains the HCMUTE University Regulations Chatbot, an AI-powered system designed to help users search, understand, and retrieve information from university regulations using Retrieval-Augmented Generation (RAG).
 
@@ -10,20 +50,22 @@ This is a personal development project maintained by a single developer.
 
 All development work must follow the established project requirements, technical decisions, and conventions.
 
-## 2. General Working Principles
+## 1.2. General Working Principles
 
 Before implementing any task, the AI Agent MUST:
 
 1. Understand the task requirements and expected outcomes.
-2. Inspect the current repository structure and relevant source code.
-3. Read applicable project documentation before making implementation decisions.
-4. Identify existing components, services, and patterns that can be reused.
-5. Follow the current architecture and established coding conventions.
-6. Avoid unnecessary refactoring or changes unrelated to the task.
-7. Never assume that a feature is implemented simply because it is described in project documentation or marked as completed in the task management system.
-8. Report missing information, conflicting requirements, and technical limitations instead of making unsupported assumptions.
+2. Read this `AGENTS.md` and all applicable nested `AGENTS.md` files before starting work.
+3. Inspect the current repository structure and relevant source code.
+4. Read applicable project documentation before making implementation decisions.
+5. Identify existing components, services, and patterns that can be reused.
+6. Follow the current architecture and established coding conventions.
+7. Keep changes within the current task and necessary related corrections. Avoid unnecessary refactoring, preserve backward compatibility unless the task requires a breaking change, and do not silently alter unrelated behavior.
+8. Never assume that a feature is implemented simply because it is described in project documentation or marked as completed in the task management system.
+9. Maintain traceability between changes and their task IDs. Changes to content from completed tasks must follow section 1.6.11 and be reported with their commit IDs.
+10. Report missing information, conflicting requirements, and technical limitations instead of making unsupported assumptions.
 
-### 2.1. Source of Truth
+### 1.2.1. Source of Truth
 
 Use the following priority when determining the correct implementation:
 
@@ -34,7 +76,7 @@ Use the following priority when determining the correct implementation:
 
 If these sources conflict, do not silently choose one. Explain the conflict and request clarification when it affects implementation correctness.
 
-## 3. Technology and Architecture Guidelines
+## 1.3. Technology and Architecture Guidelines
 
 - Follow the technology choices and versions already established by the repository.
 - Inspect dependency manifests and existing implementations before introducing new dependencies.
@@ -45,7 +87,7 @@ If these sources conflict, do not silently choose one. Explain the conflict and 
 - Do not introduce a new framework, database, library, or architectural pattern without a clear requirement or justification.
 - Preserve backward compatibility unless the task explicitly requires breaking changes.
 
-### 3.1. RAG and AI Engineering Guidelines
+### 1.3.1. RAG and AI Engineering Guidelines
 
 For AI, NLP, document processing, and RAG-related tasks:
 
@@ -60,9 +102,9 @@ For AI, NLP, document processing, and RAG-related tasks:
 9. Follow configured token limits, model constraints, and cost-control requirements.
 10. Verify the availability and compatibility of AI models before integrating or changing model identifiers. Never silently substitute a model.
 
-## 4. Coding Standards
+## 1.4. Coding Standards
 
-### 4.1. General
+### 1.4.1. General
 
 - Write clean, readable, maintainable code.
 - Use meaningful names for variables, functions, classes, and modules.
@@ -73,7 +115,7 @@ For AI, NLP, document processing, and RAG-related tasks:
 - Use type hints and structured data models where supported by the language and framework.
 - Do not leave temporary debugging code, unnecessary comments, or unused dependencies in production code.
 
-### 4.2. Configuration and Secrets
+### 1.4.2. Configuration and Secrets
 
 - Store environment-specific configuration outside source code.
 - Never hardcode API keys, passwords, access tokens, or other secrets.
@@ -81,14 +123,14 @@ For AI, NLP, document processing, and RAG-related tasks:
 - Keep `.env` and other sensitive files out of version control.
 - Update example configuration files when new environment variables are introduced, without exposing real credentials.
 
-### 4.3. Database
+### 1.4.3. Database
 
 - Follow the existing database design and data-access conventions.
 - Use migrations for schema changes when a migration mechanism exists.
 - Avoid destructive database operations unless explicitly required and properly justified.
 - Consider data integrity, transaction boundaries, and backward compatibility.
 
-### 4.4. API Development
+### 1.4.4. API Development
 
 - Follow existing API naming, routing, response, and error-handling conventions.
 - Validate request data.
@@ -96,7 +138,7 @@ For AI, NLP, document processing, and RAG-related tasks:
 - Avoid exposing internal exceptions, secrets, or sensitive information in API responses.
 - Keep API documentation consistent with actual behavior.
 
-### 4.5. Frontend Development
+### 1.4.5. Frontend Development
 
 - Follow existing component and state-management conventions.
 - Prefer reusable components when they provide meaningful reuse.
@@ -104,7 +146,7 @@ For AI, NLP, document processing, and RAG-related tasks:
 - Handle loading, empty, success, and error states appropriately.
 - Ensure that frontend behavior matches the backend API contract.
 
-## 5. Task Management Rules
+## 1.5. Task Management Rules
 
 The official task management source is:
 
@@ -119,7 +161,7 @@ The task management file contains exactly four fields:
 | Description | Detailed requirements and expected outcomes |
 | Status | Current task status |
 
-### 5.1. Task Status
+### 1.5.1. Task Status
 
 Only two status values are allowed:
 
@@ -128,7 +170,7 @@ Only two status values are allowed:
 
 Do not introduce additional status values or assume that other task-management fields exist.
 
-### 5.2. Before Starting a Task
+### 1.5.2. Before Starting a Task
 
 1. Identify the exact Task ID provided by the user.
 2. Read the corresponding Task ID, Title, Description, and Status from the official task management source.
@@ -139,7 +181,7 @@ Do not introduce additional status values or assume that other task-management f
 7. If the task information cannot be accessed, ask the user to provide the task details or the task file.
 8. Do not invent missing requirements or modify the task scope without justification.
 
-### 5.3. During Implementation
+### 1.5.3. During Implementation
 
 - Work only within the scope of the requested task.
 - Do not automatically implement unrelated improvements.
@@ -148,7 +190,7 @@ Do not introduce additional status values or assume that other task-management f
 - Keep implementation aligned with the task description and acceptance criteria.
 - Do not mark a task as `done` before its implementation and required verification are finished.
 
-### 5.4. Completing a Task
+### 1.5.4. Completing a Task
 
 A task can only be marked as `done` when:
 
@@ -158,11 +200,11 @@ A task can only be marked as `done` when:
 
 Only update the corresponding task's Status field. Do not introduce additional columns or modify unrelated task records.
 
-## 6. Git and GitHub Workflow
+## 1.6. Git and GitHub Workflow
 
 All development work MUST follow the Feature Branch Workflow, even though this is a single-developer project.
 
-### Step 1. Inspect the Working Directory
+### 1.6.1. Step 1. Inspect the Working Directory
 
 Before making changes:
 
@@ -175,7 +217,7 @@ git branch --show-current
 - Never discard, overwrite, or reset unrelated user changes.
 - Preserve unrelated changes and avoid including them in the current task.
 
-### Step 2. Synchronize the Main Branch
+### 1.6.2. Step 2. Synchronize the Main Branch
 
 ```bash
 git fetch origin
@@ -185,7 +227,7 @@ git pull --ff-only origin main
 
 If synchronization fails, investigate the cause before proceeding.
 
-### Step 3. Create a Task Branch
+### 1.6.3. Step 3. Create a Task Branch
 
 Create the branch from the latest main branch:
 
@@ -201,14 +243,14 @@ git checkout -b Task_CURHCMUTE_025
 
 Use one task branch for one task unless the user explicitly specifies otherwise.
 
-### Step 4. Implement the Task
+### 1.6.4. Step 4. Implement the Task
 
 - Follow the task requirements and acceptance criteria.
 - Reuse existing implementation patterns.
 - Avoid unrelated changes.
 - Keep changes focused and reviewable.
 
-### Step 5. Verify the Implementation
+### 1.6.5. Step 5. Verify the Implementation
 
 - Run relevant existing tests and checks.
 - Run applicable formatting, linting, type-checking, or build commands when available.
@@ -221,7 +263,7 @@ Writing or adding a new unit test suite is a separate task unless explicitly inc
 
 For an ordinary implementation task, run existing relevant tests as verification, but do not automatically create or expand unit tests.
 
-### Step 6. Stage and Commit Changes
+### 1.6.6. Step 6. Stage and Commit Changes
 
 Review changes before staging:
 
@@ -230,7 +272,9 @@ git status
 git diff
 ```
 
-Stage only files related to the current task:
+Stage one task group at a time. Keep the current task's changes separate from changes attributed to previously completed tasks. Follow section 1.6.11 when a change belongs to a previously completed task.
+
+Stage only the files in the task group being committed:
 
 ```bash
 git add <relevant-files>
@@ -248,13 +292,13 @@ Example:
 Task [CURHCMUTE_025]: Implement document retrieval service
 ```
 
-### Step 7. Push the Branch
+### 1.6.7. Step 7. Push the Branch
 
 ```bash
 git push -u origin Task_<TASK_ID>
 ```
 
-### Step 8. Create a Pull Request
+### 1.6.8. Step 8. Create a Pull Request
 
 Create a pull request targeting `main`.
 
@@ -286,7 +330,7 @@ Mention any checks that could not be completed.
 
 Do not claim that a check passed unless it was actually executed successfully.
 
-### Step 9. Review and Merge
+### 1.6.9. Step 9. Review and Merge
 
 - Review the pull request for correctness and scope.
 - Resolve review comments and merge conflicts if any.
@@ -295,7 +339,7 @@ Do not claim that a check passed unless it was actually executed successfully.
 
 Do not bypass branch protection or required repository checks.
 
-### Step 10. Update Task Status and Clean Up
+### 1.6.10. Step 10. Update Task Status and Clean Up
 
 Only after the implementation has been merged and verified:
 
@@ -311,7 +355,51 @@ git pull --ff-only origin main
 git branch -d Task_<TASK_ID>
 ```
 
-## 7. Documentation Guidelines
+### 1.6.11. Git Commit Management for Previously Completed Tasks
+
+#### 1.6.11.1. Core Principle
+
+When work on a new task requires changes to code, documentation, or configuration introduced by a previously completed task, keep those changes distinct from the current task's implementation. Preserve traceability to the task that introduced the affected content.
+
+#### 1.6.11.2. Commit Requirements
+
+For changes to previously completed tasks:
+
+1. Identify the original task ID associated with the content being changed.
+2. Create a separate commit for each previously completed task that requires changes.
+3. Use this commit message format:
+
+```text
+Modify <TASK_ID>: <description of changes>
+```
+
+4. Do not combine changes belonging to different previous tasks in one commit.
+5. Combine multiple related changes for the same previous task into one commit when appropriate.
+6. Do not change a previous task's ID or status merely because its implementation or documentation has been updated.
+
+#### 1.6.11.3. Multiple Previous Tasks Example
+
+If current task `CURHCMUTE_010` requires changes to content from three completed tasks, create three separate commits:
+
+| Original Task | Required Modification | Commit Message |
+|---|---|---|
+| CURHCMUTE_001 | Update project architecture documentation | `Modify CURHCMUTE_001: Update architecture documentation` |
+| CURHCMUTE_003 | Correct document processing instructions | `Modify CURHCMUTE_003: Correct processing instructions` |
+| CURHCMUTE_005 | Update retrieval configuration | `Modify CURHCMUTE_005: Update retrieval configuration` |
+
+Keep the implementation of `CURHCMUTE_010` in its own current-task commit.
+
+#### 1.6.11.4. Task Attribution
+
+- Use existing task documentation, Git history, task descriptions, and project structure to identify the original task.
+- Do not assign a task ID arbitrarily. If the original task cannot be identified confidently, report the ambiguity and ask for clarification rather than inventing an ID.
+- Do not change task IDs or statuses for previously completed tasks as part of this attribution.
+
+#### 1.6.11.5. Git Workflow Integration
+
+Before committing, review the changed files and diff, separate current-task changes from changes to previously completed tasks, and group the latter by original task ID. Stage and commit each group separately, then inspect the commit history to confirm each change has the correct attribution. Keep all task-group commits on the current task branch. Use the current task's commit format from Step 6 for current-task changes and the `Modify <TASK_ID>: <description of changes>` format for previously completed-task changes. Push and merge only according to the existing project workflow; do not bypass required checks or branch protection.
+
+## 1.7. Documentation Guidelines
 
 - Read relevant documentation before implementing a task.
 - Update documentation when implementation changes affect documented behavior, APIs, architecture, configuration, or setup procedures.
@@ -319,7 +407,7 @@ git branch -d Task_<TASK_ID>
 - Do not duplicate large sections of existing documentation unnecessarily.
 - Do not treat outdated documentation as proof that a feature currently exists.
 
-## 8. Security and Reliability
+## 1.8. Security and Reliability
 
 - Never expose credentials or sensitive information.
 - Apply authentication and authorization where required.
@@ -329,7 +417,7 @@ git branch -d Task_<TASK_ID>
 - Consider privacy, data integrity, and access control when modifying user-related functionality.
 - Avoid introducing security vulnerabilities through dependencies, APIs, file processing, or database operations.
 
-## 9. Final Task Report
+## 1.9. Final Task Report
 
 After completing a task, provide a concise report containing:
 
@@ -340,6 +428,8 @@ After completing a task, provide a concise report containing:
 5. **GitHub:** Branch, commit, and pull request information when available.
 6. **Task Status:** Current status (`pending` or `done`).
 7. **Limitations:** Outstanding issues, failed checks, or work requiring follow-up.
+
+List each change group with its associated task ID and commit ID when prior completed-task content was modified.
 
 Never report a task as completed if its required implementation or verification is incomplete.
 
