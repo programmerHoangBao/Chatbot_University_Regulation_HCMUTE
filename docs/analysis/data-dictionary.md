@@ -6,7 +6,7 @@ This proposed logical dictionary describes the records exchanged by regulation i
 
 ## Conventions
 
-Identifiers use UUID values unless stated otherwise. `PK` identifies a primary key and `FK` a reference to another record. Required fields cannot be null. Timestamps use UTC. Text values preserve Vietnamese Unicode. A nullable field may be absent when its value is unknown or does not apply.
+New UUID identifiers use UUIDv7. Preserve existing identifiers, including earlier UUID versions, on reads, updates and retries. `PK` identifies a primary key and `FK` a reference to another record. Foreign keys reuse the referenced identifier. Required fields cannot be null. Timestamps use UTC. Text values preserve Vietnamese Unicode. A nullable field may be absent when its value is unknown or does not apply.
 
 ## Document
 
