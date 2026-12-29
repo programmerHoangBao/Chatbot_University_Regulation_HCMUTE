@@ -3,8 +3,11 @@
 import asyncio
 
 import httpx
+import pytest
 
 from hcmute_backend.main import app
+
+pytestmark = pytest.mark.smoke
 
 
 def test_health_endpoint() -> None:
