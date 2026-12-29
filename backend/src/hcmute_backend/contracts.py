@@ -9,6 +9,8 @@ from uuid import UUID
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
+from .identifiers import new_id
+
 
 class ContractModel(BaseModel):
     """Base type that rejects fields outside the documented contract."""
@@ -84,7 +86,7 @@ class DocumentBlock(ContractModel):
 class Chunk(ContractModel):
     """A token-counted unit of document text with resolvable source spans."""
 
-    chunk_id: UUID
+    chunk_id: UUID = Field(default_factory=new_id)
     document_id: UUID
     version_id: UUID
     ordinal: int = Field(gt=0)
@@ -150,7 +152,7 @@ class Citation(ContractModel):
 class Message(ContractModel):
     """An ordered user or assistant message in a conversation session."""
 
-    message_id: UUID
+    message_id: UUID = Field(default_factory=new_id)
     session_id: UUID
     sequence_no: int = Field(gt=0)
     role: MessageRole
@@ -177,7 +179,7 @@ class Message(ContractModel):
 class UsageEvent(ContractModel):
     """Token usage associated with exactly one chat session or ingestion run."""
 
-    usage_id: UUID
+    usage_id: UUID = Field(default_factory=new_id)
     session_id: UUID | None = None
     run_id: UUID | None = None
     stage: UsageStage

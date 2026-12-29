@@ -1,7 +1,7 @@
 {
   "document_block": {
-    "document_id": "11111111-1111-4111-8111-111111111111",
-    "version_id": "22222222-2222-4222-8222-222222222222",
+    "document_id": "01a2a220-ecd4-73c6-bf06-6adcf5fa7063",
+    "version_id": "01a2a220-ed38-7aa3-b587-b7cee2a68725",
     "ordinal": 1,
     "content_type": "paragraph",
     "text": "Synthetic example content for a document block.",
@@ -16,9 +16,9 @@
     ]
   },
   "chunk": {
-    "chunk_id": "33333333-3333-4333-8333-333333333333",
-    "document_id": "11111111-1111-4111-8111-111111111111",
-    "version_id": "22222222-2222-4222-8222-222222222222",
+    "chunk_id": "01a2a220-ed9c-7d49-a8ae-c514157e8d10",
+    "document_id": "01a2a220-ecd4-73c6-bf06-6adcf5fa7063",
+    "version_id": "01a2a220-ed38-7aa3-b587-b7cee2a68725",
     "ordinal": 1,
     "content_type": "paragraph",
     "text": "Synthetic example content for a chunk.",
@@ -38,9 +38,9 @@
     "top_k": 3,
     "results": [
       {
-        "chunk_id": "33333333-3333-4333-8333-333333333333",
-        "document_id": "11111111-1111-4111-8111-111111111111",
-        "version_id": "22222222-2222-4222-8222-222222222222",
+        "chunk_id": "01a2a220-ed9c-7d49-a8ae-c514157e8d10",
+        "document_id": "01a2a220-ecd4-73c6-bf06-6adcf5fa7063",
+        "version_id": "01a2a220-ed38-7aa3-b587-b7cee2a68725",
         "ordinal": 1,
         "content_type": "paragraph",
         "text": "Synthetic example content for a chunk.",
@@ -60,9 +60,9 @@
   },
   "citation": {
     "label": "1",
-    "document_id": "11111111-1111-4111-8111-111111111111",
-    "version_id": "22222222-2222-4222-8222-222222222222",
-    "chunk_id": "33333333-3333-4333-8333-333333333333",
+    "document_id": "01a2a220-ecd4-73c6-bf06-6adcf5fa7063",
+    "version_id": "01a2a220-ed38-7aa3-b587-b7cee2a68725",
+    "chunk_id": "01a2a220-ed9c-7d49-a8ae-c514157e8d10",
     "section_path": "Example section",
     "spans": [
       {
@@ -72,11 +72,11 @@
         "section_path": "Example section"
       }
     ],
-    "pdf_path": "/api/v1/documents/11111111-1111-4111-8111-111111111111/versions/22222222-2222-4222-8222-222222222222/pdf"
+    "pdf_path": "/api/v1/documents/01a2a220-ecd4-73c6-bf06-6adcf5fa7063/versions/01a2a220-ed38-7aa3-b587-b7cee2a68725/pdf"
   },
   "message": {
-    "message_id": "44444444-4444-4444-8444-444444444444",
-    "session_id": "55555555-5555-4555-8555-555555555555",
+    "message_id": "01a2a220-fa80-7981-b036-35d791c06329",
+    "session_id": "01a2a220-f698-7339-a8d7-2026faedfdea",
     "sequence_no": 2,
     "role": "assistant",
     "content": "Synthetic answer text with source reference [1].",
@@ -84,9 +84,9 @@
     "citations": [
       {
         "label": "1",
-        "document_id": "11111111-1111-4111-8111-111111111111",
-        "version_id": "22222222-2222-4222-8222-222222222222",
-        "chunk_id": "33333333-3333-4333-8333-333333333333",
+        "document_id": "01a2a220-ecd4-73c6-bf06-6adcf5fa7063",
+        "version_id": "01a2a220-ed38-7aa3-b587-b7cee2a68725",
+        "chunk_id": "01a2a220-ed9c-7d49-a8ae-c514157e8d10",
         "section_path": "Example section",
         "spans": [
           {
@@ -96,14 +96,14 @@
             "section_path": "Example section"
           }
         ],
-        "pdf_path": "/api/v1/documents/11111111-1111-4111-8111-111111111111/versions/22222222-2222-4222-8222-222222222222/pdf"
+        "pdf_path": "/api/v1/documents/01a2a220-ecd4-73c6-bf06-6adcf5fa7063/versions/01a2a220-ed38-7aa3-b587-b7cee2a68725/pdf"
       }
     ],
     "created_at": "2026-12-23T09:00:00Z"
   },
   "chat_usage_event": {
-    "usage_id": "66666666-6666-4666-8666-666666666666",
-    "session_id": "55555555-5555-4555-8555-555555555555",
+    "usage_id": "01a2a220-fe68-7c2f-a577-bdc7b963c577",
+    "session_id": "01a2a220-f698-7339-a8d7-2026faedfdea",
     "run_id": null,
     "stage": "generation",
     "model_id": "example-model",
@@ -114,9 +114,9 @@
     "recorded_at": "2026-12-23T09:00:01Z"
   },
   "index_usage_event": {
-    "usage_id": "77777777-7777-4777-8777-777777777777",
+    "usage_id": "01a2a221-0250-758b-9e8d-ac6238f2a859",
     "session_id": null,
-    "run_id": "88888888-8888-4888-8888-888888888888",
+    "run_id": "01a2a220-ed6a-772b-996a-73a66c182793",
     "stage": "index_embedding",
     "model_id": "example-embedding-model",
     "input_tokens": 8,
