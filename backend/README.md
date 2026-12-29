@@ -24,6 +24,12 @@ On macOS or Linux, create the environment with `python3 -m venv backend/.venv`, 
 
 The health response indicates that the application process is responding. Database connectivity and model availability are not checked by this initial endpoint.
 
+## Run backend tests
+
+After installing `.[test]`, run `python -m pytest` from `backend` with the virtual environment active. Use `python -m pytest -m smoke` for the offline smoke checks. They require no `.env`, database, API key or running server.
+
+Tests can request the function-scoped fixtures in [conftest.py](tests/conftest.py). `test_settings` supplies synthetic settings, `service_examples` reads a fresh copy of the [shared contracts](examples/service_contracts.json), and `mock_models` returns SDK-shaped embedding, rewrite and answer responses. Inject the mock in place of the client's `models` interface. The three-value vector is synthetic and does not specify a storage dimension.
+
 ## Application settings
 
 FastAPI validates the environment at startup and stores the resulting settings on `app.state.settings`. Use [`.env.example`](.env.example) as a template. Uvicorn reads the local file with `--env-file .env`. Process variables take precedence. For deployments that supply the environment directly, omit `--env-file .env`. Restart the process after changes.
