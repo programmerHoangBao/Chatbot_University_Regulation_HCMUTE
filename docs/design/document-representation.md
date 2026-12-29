@@ -7,9 +7,11 @@ The [extraction models](../../backend/src/hcmute_backend/document.py) represent 
 - `ExtractedDocument` carries the existing document and version UUIDs. Supply at least one page in strictly increasing, one-based `pdf_page` order. A partial extraction can skip pages. Keep an empty `blocks` sequence for an examined page with no readable content.
 - Assign each block a positive `source_index` in the extractor's original sequence on that page, before sorting or filtering. Preserve it on subsequent passes. Gaps are valid. Reusing an index on another page is safe.
 - `DocumentPage.blocks` holds the current reading order. `iter_blocks()` yields a `LocatedBlock` with a one-based ordinal across the supplied pages. Ordinals can change when a reviewer reorders blocks or combines partial results.
-- `page_id(page)` derives a UUIDv5 using the version UUID as namespace and `{document_id}/page/{pdf_page}` as name. The block UUID uses the page UUID as namespace and `block/{source_index}` as name. The nested JSON stores the source keys. Iteration reproduces both UUIDs without using the text, classification, coordinates or reading order.
+- Each new page and block receives a UUIDv7 once, including pages with no blocks. The nested JSON stores `page_id` and `block_id`. Both `page_id(page)` and `iter_blocks()` return these stored values. Reordering or correcting content leaves them intact.
 
-Reprocessing needs the same version and original source indices to reproduce the IDs. If an extractor splits or merges blocks, retain the original references and allocate unused indices for new blocks. A changed PDF receives a new version.
+Save the layout with `model_dump_json()` and reload it with `ExtractedDocument.model_validate_json()`. Older layouts that omit the IDs receive new ones on first load. Save the upgraded layout before referencing those IDs. Supplied UUIDs retain their original values.
+
+For a fresh extraction of the same version, use `fresh.reuse_source_ids(previous)` before saving or emitting references. It matches physical page numbers and original block indices against the saved layout, keeping the fresh content and order. New sources keep their new IDs. Assign unused indices to newly split or merged blocks. A revised PDF receives a new version and its own source IDs.
 
 ## Page layout and content
 

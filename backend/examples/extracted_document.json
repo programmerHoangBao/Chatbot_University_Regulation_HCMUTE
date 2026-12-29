@@ -1,13 +1,15 @@
 {
-  "document_id": "952db92a-b322-433c-8c12-adaceabefc2c",
-  "version_id": "a463cd13-6117-4bf9-9968-cbcdf2fc2eb7",
+  "document_id": "01a2c20b-2b59-74a9-9d2c-38f2527a60c3",
+  "version_id": "01a2c20b-2b59-74a9-9d2c-38f30a9ae3d8",
   "pages": [
     {
+      "page_id": "01a2c20b-2b59-74a9-9d2c-38f4335b0bee",
       "pdf_page": 1,
       "bounds": {"x0": 0, "y0": 0, "x1": 595.2, "y1": 841.68},
       "rotation": 0,
       "blocks": [
         {
+          "block_id": "01a2c20b-2b59-74a9-9d2c-38f5bbae1455",
           "source_index": 2,
           "content_type": "heading",
           "level": 1,
@@ -15,12 +17,14 @@
           "bbox": {"x0": 62.5, "y0": 760, "x1": 234, "y1": 782.25}
         },
         {
+          "block_id": "01a2c20b-2b59-74a9-9d2c-38f6296dae58",
           "source_index": 1,
           "content_type": "paragraph",
           "text": "Bảng dưới đây dùng số liệu giả định.",
           "bbox": {"x0": 62.5, "y0": 726, "x1": 320, "y1": 745}
         },
         {
+          "block_id": "01a2c20b-2b59-74a9-9d2c-38f76216b6b4",
           "source_index": 3,
           "content_type": "table",
           "text": "Nhóm | Số mẫu\nA | 2\nB | 3",
@@ -31,13 +35,16 @@
       ]
     },
     {
+      "page_id": "01a2c20b-2b59-74a9-9d2c-38f896cdfa17",
       "pdf_page": 2,
       "blocks": []
     },
     {
+      "page_id": "01a2c20b-2b59-74a9-9d2c-38f99f5d28a6",
       "pdf_page": 3,
       "blocks": [
         {
+          "block_id": "01a2c20b-2b59-74a9-9d2c-38faf116efb5",
           "source_index": 1,
           "content_type": "formula",
           "text": "S = a + b",

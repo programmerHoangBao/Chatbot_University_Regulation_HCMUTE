@@ -2,13 +2,23 @@
 -- The vector dimension is a proposed baseline and must match the selected model.
 CREATE EXTENSION IF NOT EXISTS vector;
 
+-- PostgreSQL 17 lacks a native UUIDv7 generator. Keep the RFC variant and
+-- 74 random bits from the suffix, replacing the timestamp and version fields.
+CREATE FUNCTION new_uuid_v7() RETURNS uuid
+LANGUAGE sql VOLATILE AS $$
+    SELECT (
+        lpad(to_hex(floor(extract(epoch FROM clock_timestamp()) * 1000)::bigint), 12, '0')
+        || '7' || substr(replace(gen_random_uuid()::text, '-', ''), 14)
+    )::uuid;
+$$;
+
 CREATE TABLE embedding_models (
     model_id text PRIMARY KEY,
     dimensions integer NOT NULL CHECK (dimensions = 768)
 );
 
 CREATE TABLE documents (
-    document_id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+    document_id uuid PRIMARY KEY DEFAULT new_uuid_v7(),
     title text NOT NULL,
     reference_code text,
     active_version_id uuid,
@@ -16,7 +26,7 @@ CREATE TABLE documents (
 );
 
 CREATE TABLE document_versions (
-    version_id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+    version_id uuid PRIMARY KEY DEFAULT new_uuid_v7(),
     document_id uuid NOT NULL REFERENCES documents(document_id),
     edition_label text,
     content_hash text NOT NULL,
@@ -34,7 +44,7 @@ ALTER TABLE documents ADD CONSTRAINT active_version_belongs_to_document
     REFERENCES document_versions(document_id, version_id);
 
 CREATE TABLE chunks (
-    chunk_id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+    chunk_id uuid PRIMARY KEY DEFAULT new_uuid_v7(),
     version_id uuid NOT NULL REFERENCES document_versions(version_id),
     ordinal integer NOT NULL CHECK (ordinal > 0),
     content_type text NOT NULL CHECK (content_type IN ('paragraph', 'table', 'formula', 'mixed')),
@@ -62,7 +72,7 @@ CREATE TABLE chunk_embeddings (
 );
 
 CREATE TABLE app_users (
-    user_id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+    user_id uuid PRIMARY KEY DEFAULT new_uuid_v7(),
     email text NOT NULL UNIQUE,
     username text NOT NULL,
     avatar_url text,
@@ -73,7 +83,7 @@ CREATE TABLE app_users (
 );
 
 CREATE TABLE chat_sessions (
-    session_id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+    session_id uuid PRIMARY KEY DEFAULT new_uuid_v7(),
     user_id uuid REFERENCES app_users(user_id),
     user_type text NOT NULL CHECK (user_type IN ('casual', 'registered', 'administrator')),
     token_allowance integer NOT NULL CHECK (token_allowance > 0),
@@ -83,7 +93,7 @@ CREATE TABLE chat_sessions (
 );
 
 CREATE TABLE messages (
-    message_id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+    message_id uuid PRIMARY KEY DEFAULT new_uuid_v7(),
     session_id uuid NOT NULL REFERENCES chat_sessions(session_id),
     sequence_no integer NOT NULL CHECK (sequence_no > 0),
     role text NOT NULL CHECK (role IN ('user', 'assistant')),
@@ -94,7 +104,7 @@ CREATE TABLE messages (
 );
 
 CREATE TABLE citations (
-    citation_id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+    citation_id uuid PRIMARY KEY DEFAULT new_uuid_v7(),
     message_id uuid NOT NULL REFERENCES messages(message_id),
     chunk_id uuid NOT NULL REFERENCES chunks(chunk_id),
     span_no integer,
@@ -104,7 +114,7 @@ CREATE TABLE citations (
 );
 
 CREATE TABLE ingestion_runs (
-    run_id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+    run_id uuid PRIMARY KEY DEFAULT new_uuid_v7(),
     version_id uuid NOT NULL REFERENCES document_versions(version_id),
     state text NOT NULL CHECK (state IN ('queued', 'running', 'completed', 'failed', 'review')),
     diagnostics jsonb,
@@ -114,7 +124,7 @@ CREATE TABLE ingestion_runs (
 );
 
 CREATE TABLE usage_events (
-    usage_id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+    usage_id uuid PRIMARY KEY DEFAULT new_uuid_v7(),
     session_id uuid REFERENCES chat_sessions(session_id),
     run_id uuid REFERENCES ingestion_runs(run_id),
     stage text NOT NULL CHECK (stage IN ('index_embedding', 'query_embedding', 'rewriting', 'generation')),

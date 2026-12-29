@@ -6,7 +6,9 @@ This proposed PostgreSQL schema supports regulation ingestion, vector retrieval,
 
 ## Physical model
 
-Identifiers use `uuid` primary keys, timestamps use `timestamptz` and text preserves Vietnamese Unicode. Status and type columns use text with allowed-value checks. Nullable values represent missing or inapplicable data. Application writes maintain timestamps and normalize account email before storing it.
+New `uuid` primary keys use UUIDv7. When the application already allocated an ID, insert it explicitly and reuse it on retries. Otherwise the PostgreSQL 17 schema supplies a UUIDv7 default using [RFC 9562, section 5.7](https://www.rfc-editor.org/rfc/rfc9562.html#section-5.7). Existing UUIDs and foreign keys keep their values. Ordering within a millisecond is unspecified. Use explicit timestamps, sequence numbers and ordinals for business ordering.
+
+Timestamps use `timestamptz` and text preserves Vietnamese Unicode. Status and type columns use text with allowed-value checks. Nullable values represent missing or inapplicable data. Application writes maintain timestamps and normalize account email before storing it.
 
 | Table | Key and relationships | Purpose |
 | --- | --- | --- |

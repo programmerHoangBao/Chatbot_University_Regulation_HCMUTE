@@ -60,3 +60,9 @@ Missing required values, invalid values and unknown `HCMUTE_` keys stop startup.
 Reusable typed records for document blocks, chunks, retrieval results, messages, citations, and usage events are defined in `src/hcmute_backend/contracts.py`. They validate source references, retrieval limits, and usage ownership while remaining independent of API routes and database persistence.
 
 Cross-component JSON examples are in `examples/service_contracts.json`. The sample values are synthetic and do not describe an actual HCMUTE regulation.
+
+## Record identifiers
+
+Use `hcmute_backend.identifiers.new_id()` for new UUID primary keys. It generates UUIDv7 using Python's standard library on Python 3.14+ and `uuid-utils` on Python 3.11–3.13. Run the editable install above when updating an existing environment.
+
+New chunks, messages, usage events, PDF pages and extracted blocks allocate their own IDs when omitted. Pass existing IDs when loading records or retrying a write. Foreign keys and retrieval references always come from the referenced record. Keep provider model names, sequence numbers and citation labels in their existing formats.

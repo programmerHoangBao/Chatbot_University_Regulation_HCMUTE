@@ -5,11 +5,12 @@ from __future__ import annotations
 from collections.abc import Iterator
 from itertools import pairwise
 from typing import Annotated, Literal
-from uuid import UUID, uuid5
+from uuid import UUID
 
-from pydantic import Field, model_validator
+from pydantic import Field, ValidationInfo, field_validator, model_validator
 
 from .contracts import ContractModel, DocumentBlockType
+from .identifiers import new_id
 
 Position = Annotated[int, Field(strict=True, gt=0)]
 Text = Annotated[str, Field(pattern=r"\S")]
@@ -33,6 +34,7 @@ class BoundingBox(ContractModel, frozen=True, strict=True, allow_inf_nan=False):
 class _Block(ContractModel, frozen=True):
     """A page-local source position and text, independent of reading order."""
 
+    block_id: UUID = Field(default_factory=new_id)
     source_index: Position
     text: Text
     bbox: BoundingBox | None = None
@@ -76,6 +78,7 @@ PageBlock = Annotated[Heading | Paragraph | Table | Formula, Field(discriminator
 class DocumentPage(ContractModel, frozen=True):
     """One physical PDF page, including pages with no readable blocks."""
 
+    page_id: UUID = Field(default_factory=new_id)
     pdf_page: Position
     bounds: BoundingBox | None = None
     rotation: Literal[0, 90, 180, 270] | None = None
@@ -99,6 +102,20 @@ class LocatedBlock(ContractModel, frozen=True):
     ordinal: Position
     block: PageBlock
 
+    @field_validator("block", mode="before")
+    @classmethod
+    def restore_block_id(cls, value: object, info: ValidationInfo) -> object:
+        """Older serialized locations stored the ID only on the outer record."""
+        if isinstance(value, dict) and "block_id" not in value and "block_id" in info.data:
+            return {**value, "block_id": info.data["block_id"]}
+        return value
+
+    @model_validator(mode="after")
+    def check_block_id(self) -> LocatedBlock:
+        if self.block_id != self.block.block_id:
+            raise ValueError("located block ID must match its source block")
+        return self
+
 
 class ExtractedDocument(ContractModel, frozen=True):
     """Ordered pages of one PDF version, possibly a subset during extraction."""
@@ -108,14 +125,43 @@ class ExtractedDocument(ContractModel, frozen=True):
     pages: tuple[DocumentPage, ...] = Field(min_length=1)
 
     @model_validator(mode="after")
-    def check_page_order(self) -> ExtractedDocument:
+    def check_page_sources(self) -> ExtractedDocument:
         if any(left.pdf_page >= right.pdf_page for left, right in pairwise(self.pages)):
             raise ValueError("PDF page numbers must be strictly increasing")
+        if len({page.page_id for page in self.pages}) != len(self.pages):
+            raise ValueError("page_id must be unique within a document version")
+        block_ids = {block.block_id for page in self.pages for block in page.blocks}
+        if len(block_ids) != sum(len(page.blocks) for page in self.pages):
+            raise ValueError("block_id must be unique within a document version")
         return self
 
     def page_id(self, page: DocumentPage) -> UUID:
-        """Identify even an empty page without depending on its position in pages."""
-        return uuid5(self.version_id, f"{self.document_id}/page/{page.pdf_page}")
+        """Return the stored source ID, including for an empty page."""
+        return page.page_id
+
+    def reuse_source_ids(self, previous: ExtractedDocument) -> ExtractedDocument:
+        """Restore IDs for matching sources when re-extracting the same PDF version."""
+        if (self.document_id, self.version_id) != (previous.document_id, previous.version_id):
+            raise ValueError("source IDs can only be reused for the same document version")
+
+        prior_pages = {page.pdf_page: page for page in previous.pages}
+        pages = []
+        for page in self.pages:
+            prior = prior_pages.get(page.pdf_page)
+            if prior is None:
+                pages.append(page)
+                continue
+            prior_ids = {block.source_index: block.block_id for block in prior.blocks}
+            blocks = tuple(
+                block.model_copy(update={"block_id": prior_ids[block.source_index]})
+                if block.source_index in prior_ids
+                else block
+                for block in page.blocks
+            )
+            pages.append(page.model_copy(update={"page_id": prior.page_id, "blocks": blocks}))
+        return ExtractedDocument(
+            document_id=self.document_id, version_id=self.version_id, pages=tuple(pages)
+        )
 
     def iter_blocks(self) -> Iterator[LocatedBlock]:
         """Read blocks in supplied order without renumbering their sources."""
@@ -129,7 +175,7 @@ class ExtractedDocument(ContractModel, frozen=True):
                     version_id=self.version_id,
                     pdf_page=page.pdf_page,
                     page_id=page_id,
-                    block_id=uuid5(page_id, f"block/{block.source_index}"),
+                    block_id=block.block_id,
                     ordinal=ordinal,
                     block=block,
                 )
