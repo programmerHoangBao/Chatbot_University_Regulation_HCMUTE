@@ -4,7 +4,7 @@
 
 This proposed contract defines the application interface for the HCMUTE University Regulations Chatbot. It follows the [architecture](software-architecture.md), [database design](database-schema.md) and [functional SRS](../requirements/srs-functional-requirements.md). Routes describe the intended API and have not yet been implemented. Account identity integration and hosting remain separate design decisions.
 
-All paths below are relative to `/api/v1`. JSON responses use UTF-8. Identifiers are UUID strings and timestamps are ISO 8601 UTC strings. Fields marked optional may be omitted or null unless noted. An empty collection is an empty array. The interface presents messages in Vietnamese, using stable error codes for display.
+All paths below are relative to `/api/v1`. JSON responses use UTF-8. The server assigns UUIDv7 strings to new records. Clients pass back the exact UUIDs they receive, including older UUID versions. Timestamps are ISO 8601 UTC strings. Fields marked optional may be omitted or null unless noted. An empty collection is an empty array. The interface presents messages in Vietnamese, using stable error codes for display.
 
 ## Routes
 
@@ -87,14 +87,14 @@ Create a session with `POST /sessions` and `{}`. A `201` response contains the s
 
 ```json
 {
-  "session_id": "11111111-1111-4111-8111-111111111111",
+  "session_id": "01a2979d-5400-763c-bb67-5121c582aff2",
   "user_type": "casual",
   "created_at": "2026-12-21T08:00:00Z",
   "allowance": { "limit": 10000, "used": 0, "remaining": 10000 }
 }
 ```
 
-Then send `POST /sessions/11111111-1111-4111-8111-111111111111/chat` with the following body.
+Then send `POST /sessions/01a2979d-5400-763c-bb67-5121c582aff2/chat` with the following body.
 
 ```json
 { "question": "Điều kiện dự thi là gì?" }
@@ -104,13 +104,13 @@ The following stream is illustrative and does not state an actual regulation.
 
 ```text
 event: start
-data: {"session_id":"11111111-1111-4111-8111-111111111111","message_id":"22222222-2222-4222-8222-222222222222"}
+data: {"session_id":"01a2979d-5400-763c-bb67-5121c582aff2","message_id":"01a2979d-5402-7cf4-8409-739e69bd21ec"}
 
 event: delta
 data: {"text":"Bạn có thể xem quy định tại nguồn [1]."}
 
 event: citation
-data: {"label":"1","document_id":"33333333-3333-4333-8333-333333333333","version_id":"44444444-4444-4444-8444-444444444444","chunk_id":"55555555-5555-4555-8555-555555555555","section_path":"Section 2","spans":[{"pdf_page":8,"line_start":4,"line_end":9,"section_path":"Section 2"}],"pdf_path":"/api/v1/documents/33333333-3333-4333-8333-333333333333/versions/44444444-4444-4444-8444-444444444444/pdf"}
+data: {"label":"1","document_id":"01a2979d-4780-7732-b1fa-992fbd29e7a0","version_id":"01a2979d-47e4-7f0a-846e-54357f5aac12","chunk_id":"01a2979d-4848-7496-b32b-51c92f3890ed","section_path":"Section 2","spans":[{"pdf_page":8,"line_start":4,"line_end":9,"section_path":"Section 2"}],"pdf_path":"/api/v1/documents/01a2979d-4780-7732-b1fa-992fbd29e7a0/versions/01a2979d-47e4-7f0a-846e-54357f5aac12/pdf"}
 
 event: complete
 data: {"state":"complete","allowance":{"limit":10000,"used":420,"remaining":9580}}
@@ -119,13 +119,13 @@ data: {"state":"complete","allowance":{"limit":10000,"used":420,"remaining":9580
 
 ## Session history example
 
-`GET /sessions/11111111-1111-4111-8111-111111111111/messages?limit=20` returns an ordered page. The next request passes `next_cursor` as `cursor` when it is non-null.
+`GET /sessions/01a2979d-5400-763c-bb67-5121c582aff2/messages?limit=20` returns an ordered page. The next request passes `next_cursor` as `cursor` when it is non-null.
 
 ```json
 {
   "items": [
     {
-      "message_id": "66666666-6666-4666-8666-666666666666",
+      "message_id": "01a2979d-5400-797d-abaf-6dbe068aaa4c",
       "sequence_no": 1,
       "role": "user",
       "content": "Điều kiện dự thi là gì?",
