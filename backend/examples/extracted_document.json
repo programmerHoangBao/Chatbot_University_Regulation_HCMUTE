@@ -1,0 +1,49 @@
+{
+  "document_id": "952db92a-b322-433c-8c12-adaceabefc2c",
+  "version_id": "a463cd13-6117-4bf9-9968-cbcdf2fc2eb7",
+  "pages": [
+    {
+      "pdf_page": 1,
+      "bounds": {"x0": 0, "y0": 0, "x1": 595.2, "y1": 841.68},
+      "rotation": 0,
+      "blocks": [
+        {
+          "source_index": 2,
+          "content_type": "heading",
+          "level": 1,
+          "text": "Ví dụ minh họa",
+          "bbox": {"x0": 62.5, "y0": 760, "x1": 234, "y1": 782.25}
+        },
+        {
+          "source_index": 1,
+          "content_type": "paragraph",
+          "text": "Bảng dưới đây dùng số liệu giả định.",
+          "bbox": {"x0": 62.5, "y0": 726, "x1": 320, "y1": 745}
+        },
+        {
+          "source_index": 3,
+          "content_type": "table",
+          "text": "Nhóm | Số mẫu\nA | 2\nB | 3",
+          "headers": ["Nhóm", "Số mẫu"],
+          "rows": [["A", "2"], ["B", "3"]],
+          "bbox": {"x0": 62.5, "y0": 600, "x1": 415, "y1": 702}
+        }
+      ]
+    },
+    {
+      "pdf_page": 2,
+      "blocks": []
+    },
+    {
+      "pdf_page": 3,
+      "blocks": [
+        {
+          "source_index": 1,
+          "content_type": "formula",
+          "text": "S = a + b",
+          "definitions": ["a là số mẫu nhóm A", "b là số mẫu nhóm B"]
+        }
+      ]
+    }
+  ]
+}
