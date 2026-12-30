@@ -14,7 +14,7 @@ Check `result.reviews` before using the text. Each entry identifies a `pdf_page`
 | `unreadable` | Check for decoding errors, text with no letters or digits, missing layout or a page processing failure. Inspect any blocks returned with the flag. |
 | `invisible_text` | Compare the hidden text with the visible page. OCR can misread Vietnamese accents, numbers and symbols. |
 
-An empty or failed page retains its position and page ID. File errors, extraction restrictions and failures to enumerate pages abort extraction. A document with no pages raises `ValueError`.
+An empty or failed page retains its position and page ID. A caught page-processing exception sets `extraction_failed` to `true` on its `unreadable` review. Older reviews default to `false` because they did not record this distinction. File errors, extraction restrictions and failures to enumerate pages abort extraction. A document with no pages raises `ValueError`.
 
 The [regulation inventory](../analysis/regulation-pdf-inventory.md) records inaccurate hidden OCR on all 32 pages of the supplied PDF. Extraction preserves what the file encodes. It cannot restore characters missing from that layer. Review the page images before indexing.
 

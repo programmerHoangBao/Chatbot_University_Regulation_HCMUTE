@@ -29,12 +29,15 @@ from .contracts import ContractModel
 from .document import BoundingBox, DocumentPage, ExtractedDocument, Paragraph, Position
 
 ReviewReason = Literal["empty", "unreadable", "invisible_text"]
-_UNDECODED = re.compile(r"\(cid:\d+\)|[\ufffd\x00-\x08\x0b\x0e-\x1f\x7f-\x9f\ue000-\uf8ff]")
+_UNDECODED = re.compile(
+    r"\(cid:\d+\)|[\ufffd\x00-\x08\x0b\x0e-\x1f\x7f-\x9f\ud800-\udfff\ue000-\uf8ff]"
+)
 
 
 class PageReview(ContractModel, frozen=True):
     pdf_page: Position
     reason: ReviewReason
+    extraction_failed: bool = False
 
 
 class PageTextResult(ContractModel, frozen=True):
@@ -42,6 +45,11 @@ class PageTextResult(ContractModel, frozen=True):
 
     document: ExtractedDocument
     reviews: tuple[PageReview, ...]
+
+
+def has_undecoded_text(text: str) -> bool:
+    """Check extracted or recognized text for missing glyphs and invalid characters."""
+    return _UNDECODED.search(text) is not None
 
 
 class _TextLayer(PDFPageAggregator):
@@ -130,7 +138,7 @@ def _read_page(
         return (), "empty"
     if not any(char.isalnum() for block in blocks for char in block.text):
         return blocks, "unreadable"
-    if any(block.bbox is None or _UNDECODED.search(block.text) for block in blocks):
+    if any(block.bbox is None or has_undecoded_text(block.text) for block in blocks):
         return blocks, "unreadable"
     return blocks, "invisible_text" if layer.invisible else None
 
@@ -151,17 +159,21 @@ def extract_page_text(
         for number, page in enumerate(source, start=1):
             bounds = _page_bounds(page)
             rotation = page.rotate if page.rotate in (0, 90, 180, 270) else None
+            extraction_failed = False
             try:
                 blocks, reason = _read_page(page, resources)
             except (PSException, ArithmeticError, LookupError, TypeError, ValueError):
                 blocks, reason = (), "unreadable"
+                extraction_failed = True
             pages.append(
                 DocumentPage(pdf_page=number, bounds=bounds, rotation=rotation, blocks=blocks)
             )
             if bounds is None or rotation is None:
                 reason = "unreadable"
             if reason is not None:
-                reviews.append(PageReview(pdf_page=number, reason=reason))
+                reviews.append(
+                    PageReview(pdf_page=number, reason=reason, extraction_failed=extraction_failed)
+                )
 
     if not pages:
         raise ValueError("PDF contains no pages")
