@@ -6,6 +6,8 @@
 
 Each physical page keeps its one-based PDF number, media box and display rotation. Each nonblank text line starts as a `Paragraph` with a bounding box in original, unrotated PDF coordinates. The extractor groups adjacent glyphs in source order and assigns `source_index` before skipping blank lines. It keeps decoded Vietnamese characters and combining marks together without normalizing the text. Reading order, paragraph boundaries, block classification and citation line numbers still require later processing.
 
+An isolated variable above the start of a definition can look like vertical text. When the last upright character in a vertical run fits the next horizontal line, the extractor regroups those glyphs horizontally. Check source indices before reusing an older layout affected by this correction.
+
 Check `result.reviews` before using the text. Each entry identifies a `pdf_page` in the returned document version.
 
 | Reason | Action |

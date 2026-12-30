@@ -24,7 +24,7 @@ Every block retains nonblank Unicode `text`. The `content_type` selects the addi
 | `heading` | Keep the title and an optional positive `level` when known. |
 | `paragraph` | Preserve the text, including line breaks and Vietnamese diacritics. |
 | `table` | Keep one fragment per page with its own source. Optional `headers` and `rows` preserve column order and empty strings for blank cells. Each row has the same width as the headers or, if absent, the first row. |
-| `formula` | Keep the expression in `text` and nearby explanations in the ordered `definitions` sequence. |
+| `formula` | Keep the expression in `text` and nearby explanations in the ordered `definitions` sequence. The optional `source_block_ids` list identifies the original expression and definition lines in reading order. |
 
 A table may also carry a `caption` and the `source_block_ids` of the original lines it replaces. Entries in `merged_cells` give the one-based `row` and `column` of the upper-left slot and positive `row_span` and `column_span` counts. Count the header as row 1 when present. Store text only in the upper-left slot and leave the other covered slots empty. Spans must fit within the grid and cannot overlap.
 

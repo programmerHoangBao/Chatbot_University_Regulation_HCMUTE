@@ -1,0 +1,23 @@
+{
+  "pdf_sha256": "604ca10460ab92f3b329e3cc3572cff6c148fad4a40b243ff50e095eee34d8a9",
+  "formulas": [
+    {
+      "pdf_page": 19,
+      "source_lines": [
+        [27, "r-- ,,"],
+        [28, "L'i\" "],
+        [29, "i"],
+        [30, "DTBHK -  J=I"],
+        [31, "+-.L'i"],
+        [32, "trong do X j ld di€m  hoc phAn  thiu j;  c, ld s6 tfn chi cria hqc phAn thft j;  n ld s6 hgc ph6n"],
+        [33, "sinh vi6n ddng ky trong hqc ki,."]
+      ],
+      "text": "ĐTBHK = \\frac{\\sum_{j=1}^{n} c_j X_j}{\\sum_{j=1}^{n} c_j}",
+      "definitions": [
+        "X_j là điểm học phần thứ j",
+        "c_j là số tín chỉ của học phần thứ j",
+        "n là số học phần sinh viên đăng ký trong học kỳ."
+      ]
+    }
+  ]
+}

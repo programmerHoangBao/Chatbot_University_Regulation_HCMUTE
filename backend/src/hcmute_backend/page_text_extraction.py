@@ -11,7 +11,15 @@ from unicodedata import combining
 from uuid import UUID
 
 from pdfminer.converter import PDFPageAggregator
-from pdfminer.layout import LAParams, LTChar, LTFigure, LTPage, LTTextLine
+from pdfminer.layout import (
+    LAParams,
+    LTChar,
+    LTFigure,
+    LTPage,
+    LTTextLine,
+    LTTextLineHorizontal,
+    LTTextLineVertical,
+)
 from pdfminer.pdfcolor import PDFColorSpace
 from pdfminer.pdfdevice import PDFTextSeq
 from pdfminer.pdfinterp import (
@@ -86,6 +94,20 @@ def _lines(layout: LTPage) -> Iterator[LTTextLine]:
     # Group adjacent characters without sorting the page into reading order.
     current = None
     for line in layout.group_objects(LAParams(detect_vertical=True), characters):
+        if isinstance(current, LTTextLineVertical) and isinstance(line, LTTextLineHorizontal):
+            # An isolated variable can pull the first letter of the next line
+            # into a vertical run. Recheck only runs that join that baseline.
+            column = [c for c in current if isinstance(c, LTChar)]
+            last = column[-1]
+            if (
+                all(c.upright for c in column)
+                and last.voverlap(line) > last.height / 2
+                and abs(last.x1 - line.x0) < last.width
+            ):
+                row = [c for c in line if isinstance(c, LTChar)]
+                *separate, current = layout.group_objects(LAParams(), column + row)
+                yield from separate
+                continue
         if current is not None:
             # Two zero-width Vietnamese marks can split a single vowel across lines.
             text = line.get_text()

@@ -100,6 +100,7 @@ class Formula(_Block):
 
     content_type: Literal[DocumentBlockType.FORMULA] = DocumentBlockType.FORMULA
     definitions: tuple[Text, ...] = ()
+    source_block_ids: tuple[UUID, ...] = ()
 
 
 PageBlock = Annotated[Heading | Paragraph | Table | Formula, Field(discriminator="content_type")]
