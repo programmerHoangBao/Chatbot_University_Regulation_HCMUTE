@@ -7,7 +7,7 @@ from decimal import Decimal
 from enum import StrEnum
 from uuid import UUID
 
-from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
+from pydantic import BaseModel, ConfigDict, Field, FiniteFloat, field_validator, model_validator
 
 from .identifiers import new_id
 
@@ -56,13 +56,13 @@ class UsageStage(StrEnum):
     GENERATION = "generation"
 
 
-class SourceSpan(ContractModel):
+class SourceSpan(ContractModel, revalidate_instances="always"):
     """One inclusive line range in a PDF page and its section context."""
 
-    pdf_page: int = Field(gt=0)
-    line_start: int = Field(gt=0)
-    line_end: int = Field(gt=0)
-    section_path: str = Field(min_length=1)
+    pdf_page: int = Field(strict=True, gt=0)
+    line_start: int = Field(strict=True, gt=0)
+    line_end: int = Field(strict=True, gt=0)
+    section_path: str = Field(pattern=r"\S")
 
     @model_validator(mode="after")
     def line_range_is_ordered(self) -> SourceSpan:
@@ -83,20 +83,20 @@ class DocumentBlock(ContractModel):
     source_spans: list[SourceSpan] = Field(min_length=1)
 
 
-class Chunk(ContractModel):
+class Chunk(ContractModel, revalidate_instances="always"):
     """A token-counted unit of document text with resolvable source spans."""
 
     chunk_id: UUID = Field(default_factory=new_id)
     document_id: UUID
     version_id: UUID
-    ordinal: int = Field(gt=0)
+    ordinal: int = Field(strict=True, gt=0)
     content_type: ChunkContentType
-    text: str = Field(min_length=1)
-    section_path: str = Field(min_length=1)
+    text: str = Field(pattern=r"\S")
+    section_path: str = Field(pattern=r"\S")
     source_spans: list[SourceSpan] = Field(min_length=1)
-    token_count: int = Field(ge=0)
-    embedding: list[float] | None = Field(default=None, min_length=1)
-    embedding_model: str | None = Field(default=None, min_length=1)
+    token_count: int = Field(strict=True, ge=0)
+    embedding: list[FiniteFloat] | None = Field(default=None, min_length=1)
+    embedding_model: str | None = Field(default=None, pattern=r"\S")
 
     @model_validator(mode="after")
     def embedding_has_model(self) -> Chunk:
