@@ -1,4 +1,4 @@
-"""Page layout and source identity before section and line assignment."""
+"""Page layout, source identity and optional section context before line assignment."""
 
 from __future__ import annotations
 
@@ -38,6 +38,7 @@ class _Block(ContractModel, frozen=True):
     source_index: Position
     text: Text
     bbox: BoundingBox | None = None
+    section_path: Text | None = None
 
 
 class Heading(_Block):

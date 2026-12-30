@@ -1,6 +1,6 @@
 # Document representation
 
-The [extraction models](../../backend/src/hcmute_backend/document.py) represent one PDF version during step 2 of the [document processing workflow](../analysis/document-processing-workflow.md). The [inventory](../analysis/regulation-pdf-inventory.md) shows why physical PDF pages matter. Printed numbers can restart or be absent.
+The [extraction models](../../backend/src/hcmute_backend/document.py) represent one PDF version during steps 2 and 3 of the [document processing workflow](../analysis/document-processing-workflow.md). The [inventory](../analysis/regulation-pdf-inventory.md) shows why physical PDF pages matter. Printed numbers can restart or be absent.
 
 ## Source identity and reading order
 
@@ -17,7 +17,7 @@ For a fresh extraction of the same version, use `fresh.reuse_source_ids(previous
 
 Page `bounds` and block `bbox` use the original unrotated PDF user space. The opposite corners are `(x0, y0)` and `(x1, y1)`, with x increasing right and y increasing up. Keep fractional values and nonzero origins. Convert image pixels or top-left coordinates into this space before populating the boxes. Record display `rotation` separately in clockwise degrees. Omit unknown coordinates or rotation, or use `null`.
 
-Every block retains nonblank Unicode `text`. The `content_type` selects the additional fields.
+Every block retains nonblank Unicode `text`. The optional `section_path` is absent or null before section assignment. Once assigned, it contains a nonblank path or an explicit root label for unsectioned content. The `content_type` selects the additional fields.
 
 | Type | Representation |
 | --- | --- |
