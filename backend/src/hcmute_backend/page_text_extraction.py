@@ -119,20 +119,32 @@ def _page_bounds(page: PDFPage) -> BoundingBox | None:
         return None
 
 
-def _read_page(
+def read_page_lines(
     page: PDFPage, resources: PDFResourceManager
-) -> tuple[tuple[Paragraph, ...], ReviewReason | None]:
+) -> tuple[dict[int, LTTextLine], bool]:
+    """Keep glyph positions by source index and report any invisible text."""
     layer = _TextLayer(resources)
     with layer:
         # process_page would rotate and translate the media box to a zero origin.
         layer.begin_page(page, MATRIX_IDENTITY)
         PDFPageInterpreter(resources, layer).render_contents(page.resources, page.contents)
         layer.end_page(page)
-        blocks = tuple(
-            Paragraph(source_index=index, text=text, bbox=_box(line.bbox))
+        lines = {
+            index: line
             for index, line in enumerate(_lines(layer.get_result()), start=1)
-            if (text := line.get_text()).strip()
-        )
+            if line.get_text().strip()
+        }
+    return lines, layer.invisible
+
+
+def _read_page(
+    page: PDFPage, resources: PDFResourceManager
+) -> tuple[tuple[Paragraph, ...], ReviewReason | None]:
+    lines, invisible = read_page_lines(page, resources)
+    blocks = tuple(
+        Paragraph(source_index=index, text=line.get_text(), bbox=_box(line.bbox))
+        for index, line in lines.items()
+    )
 
     if not blocks:
         return (), "empty"
@@ -140,7 +152,7 @@ def _read_page(
         return blocks, "unreadable"
     if any(block.bbox is None or has_undecoded_text(block.text) for block in blocks):
         return blocks, "unreadable"
-    return blocks, "invisible_text" if layer.invisible else None
+    return blocks, "invisible_text" if invisible else None
 
 
 def extract_page_text(
