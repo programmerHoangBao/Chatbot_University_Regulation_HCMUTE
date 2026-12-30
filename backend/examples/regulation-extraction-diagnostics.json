@@ -1,0 +1,627 @@
+{
+  "pdf": "University_Regulation_hcmute.pdf",
+  "pdf_sha256": "604ca10460ab92f3b329e3cc3572cff6c148fad4a40b243ff50e095eee34d8a9",
+  "physical_page_count": 32,
+  "missing_raw_pages": [],
+  "missing_processed_pages": [],
+  "unexpected_pages": [],
+  "line_mapping_error": null,
+  "raw_block_count": 1550,
+  "processed_block_count": 1207,
+  "source_line_count": 1297,
+  "table_shape_mismatches": [],
+  "expected_formula_pages": [
+    19
+  ],
+  "extracted_formula_pages": [
+    19
+  ],
+  "pages": [
+    {
+      "pdf_page": 1,
+      "raw_blocks": 50,
+      "processed_blocks": {
+        "paragraph": 50
+      },
+      "source_lines": 45,
+      "unmapped_source_indices": [],
+      "scan": {
+        "reason": "invisible_text",
+        "alphanumeric_count": 1942,
+        "ocr_status": "not_requested"
+      }
+    },
+    {
+      "pdf_page": 2,
+      "raw_blocks": 26,
+      "processed_blocks": {
+        "paragraph": 26
+      },
+      "source_lines": 18,
+      "unmapped_source_indices": [],
+      "scan": {
+        "reason": "invisible_text",
+        "alphanumeric_count": 295,
+        "ocr_status": "not_requested"
+      }
+    },
+    {
+      "pdf_page": 3,
+      "raw_blocks": 52,
+      "processed_blocks": {
+        "paragraph": 52
+      },
+      "source_lines": 45,
+      "unmapped_source_indices": [],
+      "scan": {
+        "reason": "invisible_text",
+        "alphanumeric_count": 2190,
+        "ocr_status": "not_requested"
+      }
+    },
+    {
+      "pdf_page": 4,
+      "raw_blocks": 92,
+      "processed_blocks": {
+        "paragraph": 24,
+        "table": 1
+      },
+      "source_lines": 42,
+      "unmapped_source_indices": [],
+      "scan": {
+        "reason": "invisible_text",
+        "alphanumeric_count": 1894,
+        "ocr_status": "not_requested"
+      }
+    },
+    {
+      "pdf_page": 5,
+      "raw_blocks": 45,
+      "processed_blocks": {
+        "paragraph": 45
+      },
+      "source_lines": 43,
+      "unmapped_source_indices": [],
+      "scan": {
+        "reason": "invisible_text",
+        "alphanumeric_count": 2135,
+        "ocr_status": "not_requested"
+      }
+    },
+    {
+      "pdf_page": 6,
+      "raw_blocks": 44,
+      "processed_blocks": {
+        "paragraph": 44
+      },
+      "source_lines": 43,
+      "unmapped_source_indices": [],
+      "scan": {
+        "reason": "invisible_text",
+        "alphanumeric_count": 2263,
+        "ocr_status": "not_requested"
+      }
+    },
+    {
+      "pdf_page": 7,
+      "raw_blocks": 48,
+      "processed_blocks": {
+        "paragraph": 48
+      },
+      "source_lines": 44,
+      "unmapped_source_indices": [],
+      "scan": {
+        "reason": "invisible_text",
+        "alphanumeric_count": 2196,
+        "ocr_status": "not_requested"
+      }
+    },
+    {
+      "pdf_page": 8,
+      "raw_blocks": 46,
+      "processed_blocks": {
+        "paragraph": 46
+      },
+      "source_lines": 44,
+      "unmapped_source_indices": [],
+      "scan": {
+        "reason": "invisible_text",
+        "alphanumeric_count": 2380,
+        "ocr_status": "not_requested"
+      }
+    },
+    {
+      "pdf_page": 9,
+      "raw_blocks": 40,
+      "processed_blocks": {
+        "paragraph": 40
+      },
+      "source_lines": 39,
+      "unmapped_source_indices": [],
+      "scan": {
+        "reason": "invisible_text",
+        "alphanumeric_count": 1813,
+        "ocr_status": "not_requested"
+      }
+    },
+    {
+      "pdf_page": 10,
+      "raw_blocks": 45,
+      "processed_blocks": {
+        "paragraph": 45
+      },
+      "source_lines": 43,
+      "unmapped_source_indices": [],
+      "scan": {
+        "reason": "invisible_text",
+        "alphanumeric_count": 2268,
+        "ocr_status": "not_requested"
+      }
+    },
+    {
+      "pdf_page": 11,
+      "raw_blocks": 44,
+      "processed_blocks": {
+        "paragraph": 44
+      },
+      "source_lines": 42,
+      "unmapped_source_indices": [],
+      "scan": {
+        "reason": "invisible_text",
+        "alphanumeric_count": 2209,
+        "ocr_status": "not_requested"
+      }
+    },
+    {
+      "pdf_page": 12,
+      "raw_blocks": 51,
+      "processed_blocks": {
+        "paragraph": 51
+      },
+      "source_lines": 46,
+      "unmapped_source_indices": [],
+      "scan": {
+        "reason": "invisible_text",
+        "alphanumeric_count": 2542,
+        "ocr_status": "not_requested"
+      }
+    },
+    {
+      "pdf_page": 13,
+      "raw_blocks": 44,
+      "processed_blocks": {
+        "paragraph": 44
+      },
+      "source_lines": 43,
+      "unmapped_source_indices": [],
+      "scan": {
+        "reason": "invisible_text",
+        "alphanumeric_count": 2183,
+        "ocr_status": "not_requested"
+      }
+    },
+    {
+      "pdf_page": 14,
+      "raw_blocks": 42,
+      "processed_blocks": {
+        "paragraph": 42
+      },
+      "source_lines": 38,
+      "unmapped_source_indices": [],
+      "scan": {
+        "reason": "invisible_text",
+        "alphanumeric_count": 2038,
+        "ocr_status": "not_requested"
+      }
+    },
+    {
+      "pdf_page": 15,
+      "raw_blocks": 56,
+      "processed_blocks": {
+        "paragraph": 56
+      },
+      "source_lines": 47,
+      "unmapped_source_indices": [],
+      "scan": {
+        "reason": "invisible_text",
+        "alphanumeric_count": 1961,
+        "ocr_status": "not_requested"
+      }
+    },
+    {
+      "pdf_page": 16,
+      "raw_blocks": 77,
+      "processed_blocks": {
+        "paragraph": 29,
+        "table": 1
+      },
+      "source_lines": 44,
+      "unmapped_source_indices": [],
+      "scan": {
+        "reason": "invisible_text",
+        "alphanumeric_count": 1628,
+        "ocr_status": "not_requested"
+      }
+    },
+    {
+      "pdf_page": 17,
+      "raw_blocks": 42,
+      "processed_blocks": {
+        "paragraph": 42
+      },
+      "source_lines": 42,
+      "unmapped_source_indices": [],
+      "scan": {
+        "reason": "invisible_text",
+        "alphanumeric_count": 2070,
+        "ocr_status": "not_requested"
+      }
+    },
+    {
+      "pdf_page": 18,
+      "raw_blocks": 52,
+      "processed_blocks": {
+        "paragraph": 52
+      },
+      "source_lines": 45,
+      "unmapped_source_indices": [],
+      "scan": {
+        "reason": "invisible_text",
+        "alphanumeric_count": 2385,
+        "ocr_status": "not_requested"
+      }
+    },
+    {
+      "pdf_page": 19,
+      "raw_blocks": 44,
+      "processed_blocks": {
+        "paragraph": 37,
+        "formula": 1
+      },
+      "source_lines": 43,
+      "unmapped_source_indices": [],
+      "scan": {
+        "reason": "invisible_text",
+        "alphanumeric_count": 2038,
+        "ocr_status": "not_requested"
+      }
+    },
+    {
+      "pdf_page": 20,
+      "raw_blocks": 59,
+      "processed_blocks": {
+        "paragraph": 16,
+        "table": 3
+      },
+      "source_lines": 39,
+      "unmapped_source_indices": [],
+      "scan": {
+        "reason": "invisible_text",
+        "alphanumeric_count": 1313,
+        "ocr_status": "not_requested"
+      }
+    },
+    {
+      "pdf_page": 21,
+      "raw_blocks": 43,
+      "processed_blocks": {
+        "paragraph": 43
+      },
+      "source_lines": 42,
+      "unmapped_source_indices": [],
+      "scan": {
+        "reason": "invisible_text",
+        "alphanumeric_count": 2042,
+        "ocr_status": "not_requested"
+      }
+    },
+    {
+      "pdf_page": 22,
+      "raw_blocks": 44,
+      "processed_blocks": {
+        "paragraph": 44
+      },
+      "source_lines": 43,
+      "unmapped_source_indices": [],
+      "scan": {
+        "reason": "invisible_text",
+        "alphanumeric_count": 2380,
+        "ocr_status": "not_requested"
+      }
+    },
+    {
+      "pdf_page": 23,
+      "raw_blocks": 45,
+      "processed_blocks": {
+        "paragraph": 45
+      },
+      "source_lines": 44,
+      "unmapped_source_indices": [],
+      "scan": {
+        "reason": "invisible_text",
+        "alphanumeric_count": 2366,
+        "ocr_status": "not_requested"
+      }
+    },
+    {
+      "pdf_page": 24,
+      "raw_blocks": 38,
+      "processed_blocks": {
+        "paragraph": 38
+      },
+      "source_lines": 37,
+      "unmapped_source_indices": [],
+      "scan": {
+        "reason": "invisible_text",
+        "alphanumeric_count": 1908,
+        "ocr_status": "not_requested"
+      }
+    },
+    {
+      "pdf_page": 25,
+      "raw_blocks": 46,
+      "processed_blocks": {
+        "paragraph": 46
+      },
+      "source_lines": 42,
+      "unmapped_source_indices": [],
+      "scan": {
+        "reason": "invisible_text",
+        "alphanumeric_count": 2036,
+        "ocr_status": "not_requested"
+      }
+    },
+    {
+      "pdf_page": 26,
+      "raw_blocks": 43,
+      "processed_blocks": {
+        "paragraph": 43
+      },
+      "source_lines": 42,
+      "unmapped_source_indices": [],
+      "scan": {
+        "reason": "invisible_text",
+        "alphanumeric_count": 2444,
+        "ocr_status": "not_requested"
+      }
+    },
+    {
+      "pdf_page": 27,
+      "raw_blocks": 28,
+      "processed_blocks": {
+        "paragraph": 28
+      },
+      "source_lines": 27,
+      "unmapped_source_indices": [],
+      "scan": {
+        "reason": "invisible_text",
+        "alphanumeric_count": 1295,
+        "ocr_status": "not_requested"
+      }
+    },
+    {
+      "pdf_page": 28,
+      "raw_blocks": 51,
+      "processed_blocks": {
+        "paragraph": 18,
+        "table": 1
+      },
+      "source_lines": 43,
+      "unmapped_source_indices": [],
+      "scan": {
+        "reason": "invisible_text",
+        "alphanumeric_count": 1451,
+        "ocr_status": "not_requested"
+      }
+    },
+    {
+      "pdf_page": 29,
+      "raw_blocks": 43,
+      "processed_blocks": {
+        "table": 1
+      },
+      "source_lines": 39,
+      "unmapped_source_indices": [],
+      "scan": {
+        "reason": "invisible_text",
+        "alphanumeric_count": 1585,
+        "ocr_status": "not_requested"
+      }
+    },
+    {
+      "pdf_page": 30,
+      "raw_blocks": 26,
+      "processed_blocks": {
+        "table": 1,
+        "paragraph": 1
+      },
+      "source_lines": 23,
+      "unmapped_source_indices": [],
+      "scan": {
+        "reason": "invisible_text",
+        "alphanumeric_count": 952,
+        "ocr_status": "not_requested"
+      }
+    },
+    {
+      "pdf_page": 31,
+      "raw_blocks": 110,
+      "processed_blocks": {
+        "paragraph": 24,
+        "table": 1
+      },
+      "source_lines": 50,
+      "unmapped_source_indices": [],
+      "scan": {
+        "reason": "invisible_text",
+        "alphanumeric_count": 1222,
+        "ocr_status": "not_requested"
+      }
+    },
+    {
+      "pdf_page": 32,
+      "raw_blocks": 34,
+      "processed_blocks": {
+        "paragraph": 34
+      },
+      "source_lines": 30,
+      "unmapped_source_indices": [],
+      "scan": {
+        "reason": "invisible_text",
+        "alphanumeric_count": 1182,
+        "ocr_status": "not_requested"
+      }
+    }
+  ],
+  "table_reviews": [],
+  "formula_reviews": [
+    {
+      "pdf_page": 19,
+      "source_index": 45,
+      "bbox": {
+        "x0": 69.84,
+        "y0": 242.4525,
+        "x1": 546.704,
+        "y1": 349.94
+      },
+      "reasons": [
+        "fragmented",
+        "unclear_expression",
+        "unreliable_page",
+        "transcribed"
+      ]
+    }
+  ],
+  "structured_spans": [
+    {
+      "pdf_page": 4,
+      "source_index": 93,
+      "content_type": "table",
+      "spans": [
+        {
+          "pdf_page": 4,
+          "line_start": 22,
+          "line_end": 40,
+          "section_path": "Chương I > Điều 2 > Khoản 8 > Điểm a"
+        }
+      ]
+    },
+    {
+      "pdf_page": 16,
+      "source_index": 78,
+      "content_type": "table",
+      "spans": [
+        {
+          "pdf_page": 16,
+          "line_start": 16,
+          "line_end": 31,
+          "section_path": "Chương III > Điều 11 > Khoản 4"
+        }
+      ]
+    },
+    {
+      "pdf_page": 19,
+      "source_index": 45,
+      "content_type": "formula",
+      "spans": [
+        {
+          "pdf_page": 19,
+          "line_start": 27,
+          "line_end": 32,
+          "section_path": "Chương III > Điều 12 > Khoản 1 > Điểm b"
+        }
+      ]
+    },
+    {
+      "pdf_page": 20,
+      "source_index": 60,
+      "content_type": "table",
+      "spans": [
+        {
+          "pdf_page": 20,
+          "line_start": 17,
+          "line_end": 24,
+          "section_path": "Chương III > Điều 12 > Khoản 5 > Điểm b"
+        }
+      ]
+    },
+    {
+      "pdf_page": 20,
+      "source_index": 61,
+      "content_type": "table",
+      "spans": [
+        {
+          "pdf_page": 20,
+          "line_start": 25,
+          "line_end": 32,
+          "section_path": "Chương III > Điều 12 > Khoản 5 > Điểm b"
+        }
+      ]
+    },
+    {
+      "pdf_page": 20,
+      "source_index": 62,
+      "content_type": "table",
+      "spans": [
+        {
+          "pdf_page": 20,
+          "line_start": 33,
+          "line_end": 39,
+          "section_path": "Chương III > Điều 12 > Khoản 5 > Điểm b"
+        }
+      ]
+    },
+    {
+      "pdf_page": 28,
+      "source_index": 52,
+      "content_type": "table",
+      "spans": [
+        {
+          "pdf_page": 28,
+          "line_start": 14,
+          "line_end": 41,
+          "section_path": "Phụ lục 1"
+        }
+      ]
+    },
+    {
+      "pdf_page": 29,
+      "source_index": 44,
+      "content_type": "table",
+      "spans": [
+        {
+          "pdf_page": 29,
+          "line_start": 1,
+          "line_end": 39,
+          "section_path": "Phụ lục 1"
+        }
+      ]
+    },
+    {
+      "pdf_page": 30,
+      "source_index": 27,
+      "content_type": "table",
+      "spans": [
+        {
+          "pdf_page": 30,
+          "line_start": 1,
+          "line_end": 22,
+          "section_path": "Phụ lục 1"
+        }
+      ]
+    },
+    {
+      "pdf_page": 31,
+      "source_index": 111,
+      "content_type": "table",
+      "spans": [
+        {
+          "pdf_page": 31,
+          "line_start": 20,
+          "line_end": 49,
+          "section_path": "Phụ lục 2"
+        }
+      ]
+    }
+  ]
+}
