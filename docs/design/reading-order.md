@@ -21,6 +21,8 @@ The returned document preserves physical pages, including empty pages. Each reta
 
 ## Layout rules
 
+Use `layout_rows(page)` to iterate the positioned blocks by column and row before header suppression. Each tuple contains the fragments of one row in display order. The iterator skips blocks without coordinates. Reading order still keeps unpositioned blocks in their supplied slots.
+
 - Compare boxes in display orientation, treating unknown rotation as zero. Use the width of the positioned content when page bounds are missing. Blocks without boxes keep their supplied slots.
 - Read top to bottom. Sort non-overlapping horizontal fragments of a line from left to right, allowing for uneven baselines. The original source index breaks coordinate ties.
 - Look for vertical gaps at least 2% of the page width with substantial text on both sides over a shared height. Read the left column before the right and repeat within each region. A spanning row or a centered line on its own separates regions. Narrow labels and small cells alone give insufficient evidence for a column break.

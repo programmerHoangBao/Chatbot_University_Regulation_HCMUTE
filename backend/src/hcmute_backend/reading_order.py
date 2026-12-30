@@ -81,10 +81,12 @@ def _regions(
         yield start, end
 
 
-def _columns(items: list[_Item], width: float) -> Iterator[_Item]:
+def _columns(items: list[_Item], width: float) -> Iterator[list[_Item]]:
     """Find a persistent vertical gutter, allowing titles and other spanning blocks."""
-    if len(items) < 2:
-        yield from items
+    if not items:
+        return
+    if len(items) == 1:
+        yield items
         return
     rows = list(_rows(items))
     gap = 0.02 * width
@@ -113,30 +115,36 @@ def _columns(items: list[_Item], width: float) -> Iterator[_Item]:
 
     if best is None:
         for row in rows:
-            yield from sorted(row, key=attrgetter("left"))
+            yield sorted(row, key=attrgetter("left"))
         return
     start, end, left, right = best
     for section in (items[:start], left, right, items[end:]):
         yield from _columns(section, width)
 
 
-def _ordered_page(page: DocumentPage) -> DocumentPage:
+def layout_rows(page: DocumentPage) -> Iterator[tuple[PageBlock, ...]]:
+    """Yield positioned fragments by column and row before header suppression."""
     items = [
         _Item(block, *_display(block.bbox, page.rotation))
         for block in page.blocks
         if block.bbox is not None
     ]
-    if len(items) < 2:
-        return page
+    if not items:
+        return
     items.sort(key=lambda item: (item.top, item.left, item.block.source_index))
     if page.bounds is None:
         width = max(item.right for item in items) - min(item.left for item in items)
     else:
         left, _, right, _ = _display(page.bounds, page.rotation)
         width = right - left
-    ordered = _columns(items, width)
+    for row in _columns(items, width):
+        yield tuple(item.block for item in row)
+
+
+def _ordered_page(page: DocumentPage) -> DocumentPage:
+    ordered = (block for row in layout_rows(page) for block in row)
     # Blocks without layout remain in their supplied slots.
-    blocks = tuple(next(ordered).block if b.bbox is not None else b for b in page.blocks)
+    blocks = tuple(next(ordered) if b.bbox is not None else b for b in page.blocks)
     return page.model_copy(update={"blocks": blocks})
 
 
