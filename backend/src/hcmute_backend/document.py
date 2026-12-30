@@ -49,19 +49,49 @@ class Paragraph(_Block):
     content_type: Literal[DocumentBlockType.PARAGRAPH] = DocumentBlockType.PARAGRAPH
 
 
+class MergedCell(ContractModel, frozen=True):
+    """One-based upper-left slot, counting the header as a row when present."""
+
+    row: Position
+    column: Position
+    row_span: Position = 1
+    column_span: Position = 1
+
+    @model_validator(mode="after")
+    def check_span(self) -> MergedCell:
+        if self.row_span == self.column_span == 1:
+            raise ValueError("a merged cell must cover at least two slots")
+        return self
+
+
 class Table(_Block):
     """A page fragment with original text and optional cell structure."""
 
     content_type: Literal[DocumentBlockType.TABLE] = DocumentBlockType.TABLE
+    caption: Text | None = None
     headers: tuple[str, ...] = ()
     rows: tuple[tuple[str, ...], ...] = ()
+    merged_cells: tuple[MergedCell, ...] = ()
+    source_block_ids: tuple[UUID, ...] = ()
 
     @model_validator(mode="after")
     def check_columns(self) -> Table:
-        if self.rows:
-            width = len(self.headers or self.rows[0])
-            if not width or any(len(row) != width for row in self.rows):
-                raise ValueError("table rows must have a consistent, positive column count")
+        grid = (self.headers, *self.rows) if self.headers else self.rows
+        width = len(grid[0]) if grid else 0
+        if grid and (not width or any(len(row) != width for row in grid)):
+            raise ValueError("table rows must have a consistent, positive column count")
+        covered = set()
+        for cell in self.merged_cells:
+            top, left = cell.row - 1, cell.column - 1
+            if top + cell.row_span > len(grid) or left + cell.column_span > width:
+                raise ValueError("merged cell extends outside the table")
+            for row in range(top, top + cell.row_span):
+                for column in range(left, left + cell.column_span):
+                    if (row, column) in covered:
+                        raise ValueError("merged cells must not overlap")
+                    if (row, column) != (top, left) and grid[row][column]:
+                        raise ValueError("only the upper-left slot may hold merged text")
+                    covered.add((row, column))
         return self
 
 

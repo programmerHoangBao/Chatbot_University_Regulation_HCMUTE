@@ -26,6 +26,8 @@ Every block retains nonblank Unicode `text`. The `content_type` selects the addi
 | `table` | Keep one fragment per page with its own source. Optional `headers` and `rows` preserve column order and empty strings for blank cells. Each row has the same width as the headers or, if absent, the first row. |
 | `formula` | Keep the expression in `text` and nearby explanations in the ordered `definitions` sequence. |
 
+A table may also carry a `caption` and the `source_block_ids` of the original lines it replaces. Entries in `merged_cells` give the one-based `row` and `column` of the upper-left slot and positive `row_span` and `column_span` counts. Count the header as row 1 when present. Store text only in the upper-left slot and leave the other covered slots empty. Spans must fit within the grid and cannot overlap.
+
 After section and line assignment, use the located block's document, version, ordinal, content type and text with the verified section path and source spans required by [DocumentBlock](../../backend/src/hcmute_backend/contracts.py). Keep the layout record for coordinate lookup. A source index or reading ordinal cannot serve as a line number.
 
 ## Example
