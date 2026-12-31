@@ -20,7 +20,7 @@
 
 Pass the complete set of candidate chunks to [validate_chunks_for_indexing](../../backend/src/hcmute_backend/chunk_validation.py) with the effective token budget. The function validates the record fields and source spans, rejects duplicate chunk IDs and duplicate ordinals within a version, and checks that each version in the batch has a consistent document ID. It accepts both in-memory chunks and decoded JSON objects. It revalidates in-memory records and their spans, including edits made during chunking, and returns the checked batch in input order. Each decoded record must contain its saved `chunk_id`.
 
-For the [document processing workflow](../analysis/document-processing-workflow.md), run validation before calling the embedding provider. Use the version's [line map](source-lines.md) to verify that citations resolve to the original PDF. The storage layer must enforce uniqueness across batches and check vector dimensions against the configured embedding model. If a write fails, reuse the validated records and their IDs.
+For the [document processing workflow](../analysis/document-processing-workflow.md), run [full metadata validation](chunk-metadata-validation.md) before calling the embedding provider. The storage layer must enforce uniqueness across batches and check vector dimensions against the configured embedding model. If a write fails, reuse the validated records and their IDs.
 
 ## Offline example
 
