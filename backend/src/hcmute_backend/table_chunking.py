@@ -2,8 +2,9 @@
 
 from collections.abc import Iterable, Iterator
 
+from ._chunk_sources import numbered_source
 from ._chunking import TokenCounter, check_limits, count
-from .contracts import Chunk, ChunkContentType, DocumentBlock
+from .contracts import Chunk, ChunkContentType
 from .document import LocatedBlock, Table
 from .source_lines import LineNumberingResult
 
@@ -47,26 +48,6 @@ def _parts(
         yield current, size
 
 
-def _source(item: LocatedBlock, numbered: LineNumberingResult) -> DocumentBlock:
-    if item.ordinal > len(numbered.blocks):
-        raise ValueError(f"missing source for table {item.block_id}")
-    source = numbered.blocks[item.ordinal - 1]
-    if (
-        source.ordinal != item.ordinal
-        or source.document_id != item.document_id
-        or source.version_id != item.version_id
-        or source.content_type != item.block.content_type
-        or source.text != item.block.text
-        or source.section_path != item.block.section_path
-        or any(
-            span.pdf_page != item.pdf_page or span.section_path != source.section_path
-            for span in source.source_spans
-        )
-    ):
-        raise ValueError(f"mismatched source for table {item.block_id}")
-    return source
-
-
 def chunk_tables(
     blocks: Iterable[LocatedBlock],
     *,
@@ -98,7 +79,7 @@ def chunk_tables(
             or (item.page_id, item.ordinal, item.block_id) not in owners
         ):
             raise ValueError(f"table {item.block_id} does not belong to this line map")
-        source = _source(item, numbered)
+        source = numbered_source(item, numbered)
         for text, tokens in _parts(table, max_tokens, count_tokens):
             chunks.append(
                 Chunk(
