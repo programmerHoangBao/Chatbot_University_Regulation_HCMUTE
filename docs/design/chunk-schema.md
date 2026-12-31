@@ -8,6 +8,7 @@
 | `document_id`, `version_id` | Required UUIDs for the document and the exact PDF version that supplied the text. |
 | `ordinal` | Positive integer in document order, unique within a version. |
 | `content_type` | `paragraph`, `table`, `formula` or `mixed`. |
+| `table_id` | For [table chunks](table-chunking.md), the original page fragment's `block_id`. Splits share this UUID. Optional for compatibility with earlier records. |
 | `text` | Nonblank text sent to the embedding model. Preserve meaningful whitespace and Unicode. |
 | `section_path` | Nonblank identifier path from [section assignment](section-hierarchy.md), including `Root` for unsectioned content. |
 | `source_spans` | At least one span in reading order. Each contains a one-based physical PDF page, positive inclusive `line_start` and `line_end`, and a nonblank path for the source section. A chunk crossing pages keeps a separate span for each page. |
