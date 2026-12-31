@@ -12,6 +12,8 @@ Pass `max_tokens=settings.chunk_size_tokens` from the [backend settings](../../b
 
 ## Source references
 
+To enable overlap, pass `overlap_tokens=settings.chunk_overlap_tokens` alongside `max_tokens`. The default argument of zero preserves disjoint chunks. See [chunk overlap](chunk-overlap.md) for the boundary and citation rules.
+
 Each chunk keeps the document, version and section path. Contributing blocks supply their page and line spans in reading order, once per contributing block per chunk. When a block splits, each fragment retains the block's full spans. A block has no character-to-PDF-line map, so a fragment's references can cover additional text. Supply more granular blocks when narrower citations are available.
 
 Input ordinals must increase. Output ordinals start at `start_ordinal` (default 1). When interleaving other content types, process consecutive paragraph groups separately and pass the next available ordinal. Each new chunk gets a UUIDv7 from the existing contract. Retain the returned records when retrying a write.
