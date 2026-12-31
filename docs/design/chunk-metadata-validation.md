@@ -13,7 +13,7 @@ batch = validate_chunks_for_indexing(
 )
 ```
 
-- The actual count must match the stored count and fit the effective token budget. Chunk IDs must be unique across the batch, and ordinals must be unique within each version.
+- The actual count must match the stored count and fit the effective token budget. The [embedding input ceiling](embedding-input-limits.md) also applies when the caller supplies a larger budget. Chunk IDs must be unique across the batch, and ordinals must be unique within each version.
 - Citations must appear in PDF page and starting line order. Each cited line must resolve to a retained source in the chunk's section and match its content type. Formula chunks may also cite explanatory paragraphs. Shared PDF lines can contain several source blocks.
 - A table chunk must identify its table fragment and cite all its raw sources. A formula chunk must supply the original block IDs for the expression, definitions and included context. The citations must resolve to those IDs and cover the complete extracted formula.
 

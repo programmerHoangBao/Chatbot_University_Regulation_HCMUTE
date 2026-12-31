@@ -4,9 +4,14 @@ from collections.abc import Iterable, Mapping
 from itertools import pairwise
 from uuid import UUID
 
-from ._chunking import TokenCounter, count
+from ._chunking import TokenCounter
 from .chunk_provenance import ChunkSourceIndex
 from .contracts import Chunk
+from .embedding_inputs import (
+    MAX_EMBEDDING_INPUT_TOKENS,
+    EmbeddingInputError,
+    validate_embedding_input,
+)
 from .source_lines import LineNumberingResult
 
 
@@ -19,12 +24,13 @@ def validate_chunks_for_indexing(
 ) -> list[Chunk]:
     """Validate the complete batch and return records in input order.
 
-    Use the effective token limit for the embedding configuration. Serialized
+    Use max_tokens to enforce a tighter budget than the embedding input ceiling. Serialized
     records must include their allocated ID so a retry keeps the same identity.
     Pass count_tokens and source_maps to verify against the tokenizer and PDF layouts.
     """
     if type(max_tokens) is not int or max_tokens < 1:
         raise ValueError("max_tokens must be a positive integer")
+    limit = min(max_tokens, MAX_EMBEDDING_INPUT_TOKENS)
 
     sources: dict[tuple[UUID, UUID], ChunkSourceIndex] = {}
     if source_maps is not None:
@@ -42,12 +48,21 @@ def validate_chunks_for_indexing(
         if isinstance(record, Mapping) and "chunk_id" not in record:
             raise ValueError(f"chunk {position} is missing chunk_id")
         chunk = Chunk.model_validate(record)
-        if chunk.token_count > max_tokens:
-            raise ValueError(f"chunk {chunk.chunk_id} exceeds max_tokens")
+        if chunk.token_count > limit:
+            raise ValueError(
+                f"chunk {chunk.chunk_id} has a stored count of {chunk.token_count:,} tokens. "
+                f"Split the chunk to fit the {limit:,}-token limit."
+            )
         if count_tokens is not None:
-            measured = count(chunk.text, count_tokens)
-            if measured > max_tokens:
-                raise ValueError(f"chunk {chunk.chunk_id} measured token count exceeds max_tokens")
+            try:
+                measured = validate_embedding_input(chunk.text, count_tokens=count_tokens)
+            except EmbeddingInputError as exc:
+                raise ValueError(f"chunk {chunk.chunk_id}: {exc}") from exc
+            if measured > limit:
+                raise ValueError(
+                    f"chunk {chunk.chunk_id} has {measured:,} tokens. "
+                    f"Split the chunk to fit the {limit:,}-token limit."
+                )
             if measured != chunk.token_count:
                 raise ValueError(
                     f"chunk {chunk.chunk_id} token_count is {chunk.token_count}, measured {measured}"
