@@ -5,9 +5,8 @@ import unicodedata
 from collections.abc import Callable, Iterable, Iterator
 from itertools import chain
 
+from ._chunking import TokenCounter, check_limits, count
 from .contracts import Chunk, ChunkContentType, DocumentBlock, DocumentBlockType
-
-TokenCounter = Callable[[str], int]
 
 _PARAGRAPH_BREAK = re.compile(r"(?:\r?\n[^\S\r\n]*){2,}")
 _SENTENCE_END = re.compile(r"""(?<![.!?…])[.!?…]+["'”’»)\]]*(?=\s)""")
@@ -33,13 +32,6 @@ def _character_ends(text: str) -> Iterator[int]:
     return (i for i in range(1, len(text)) if not unicodedata.combining(text[i]))
 
 
-def _count(text: str, count_tokens: TokenCounter) -> int:
-    count = count_tokens(text)
-    if type(count) is not int or count < 0:
-        raise ValueError("count_tokens must return a nonnegative integer")
-    return count
-
-
 def _split_oversized(
     text: str,
     max_tokens: int,
@@ -62,12 +54,12 @@ def _split_oversized(
             yield from _split_oversized(text, max_tokens, count_tokens, boundaries[1:])
             return
         candidate = text[start:end].strip()
-        size = _count(candidate, count_tokens)
+        size = count(candidate, count_tokens)
         if size > max_tokens and pending is not None:
             yield pending
             start = previous
             candidate = text[start:end].strip()
-            size = _count(candidate, count_tokens)
+            size = count(candidate, count_tokens)
         if size > max_tokens:
             yield from _split_oversized(candidate, max_tokens, count_tokens, boundaries[1:])
             start = end
@@ -91,10 +83,7 @@ def chunk_paragraphs(
     Pass settings.chunk_size_tokens and the selected tokenizer's counting function.
     Each split fragment keeps the source spans supplied for its entire block.
     """
-    if type(max_tokens) is not int or max_tokens <= 0:
-        raise ValueError("max_tokens must be a positive integer")
-    if type(start_ordinal) is not int or start_ordinal <= 0:
-        raise ValueError("start_ordinal must be a positive integer")
+    check_limits(max_tokens, start_ordinal)
 
     chunks: list[Chunk] = []
     previous: DocumentBlock | None = None
@@ -122,14 +111,14 @@ def chunk_paragraphs(
             paragraph = paragraph.strip()
             if current is not None:
                 candidate = current.text + "\n\n" + paragraph
-                size = _count(candidate, count_tokens)
+                size = count(candidate, count_tokens)
                 if size <= max_tokens:
                     current.text, current.token_count = candidate, size
                     if index == 0:
                         current.source_spans.extend(block.source_spans)
                     continue
 
-            size = _count(paragraph, count_tokens)
+            size = count(paragraph, count_tokens)
             parts = (
                 [(paragraph, size)]
                 if size <= max_tokens
