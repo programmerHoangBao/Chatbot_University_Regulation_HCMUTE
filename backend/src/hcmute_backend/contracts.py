@@ -91,6 +91,7 @@ class Chunk(ContractModel, revalidate_instances="always"):
     version_id: UUID
     ordinal: int = Field(strict=True, gt=0)
     content_type: ChunkContentType
+    table_id: UUID | None = None
     text: str = Field(pattern=r"\S")
     section_path: str = Field(pattern=r"\S")
     source_spans: list[SourceSpan] = Field(min_length=1)
