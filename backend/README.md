@@ -1,6 +1,6 @@
 # Backend setup
 
-The backend starts a minimal FastAPI application. Python 3.11 or newer is required. The dependency configuration includes PostgreSQL and Gemini client libraries for later integration. Startup does not connect to either service.
+The backend starts a minimal FastAPI application and requires Python 3.11 or newer. Application startup validates settings locally. Database connections and embedding requests belong to the operations that use them.
 
 From the repository root in PowerShell, run
 
