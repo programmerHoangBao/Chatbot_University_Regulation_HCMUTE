@@ -18,8 +18,13 @@ from sqlalchemy.engine import make_url
 from sqlalchemy.exc import ArgumentError
 
 ENV_PREFIX = "HCMUTE_"
+LEGACY_PROVIDER_SETTINGS = {
+    "EMBEDDING_TYPE": "EMBEDDING_PROVIDER",
+    "REWRITING_TYPE": "REWRITING_PROVIDER",
+    "GENERATION_TYPE": "GENERATION_PROVIDER",
+}
 ModelId = Annotated[str, Field(min_length=1, pattern=r"^\S+$")]
-ProviderType = Annotated[str, Field(min_length=1, pattern=r"^\S+$")]
+ProviderName = Annotated[str, Field(min_length=1, pattern=r"^\S+$")]
 
 
 class Settings(BaseModel):
@@ -37,13 +42,13 @@ class Settings(BaseModel):
     database_url: SecretStr
     embedding_api_key: SecretStr | None = Field(default=None, alias="API_KEY_EMBEDDING")
     embedding_model_id: ModelId = Field(alias="EMBEDDING_MODEL")
-    embedding_type: ProviderType = Field(alias="EMBEDDING_TYPE")
+    embedding_provider: ProviderName = Field(alias="EMBEDDING_PROVIDER")
     rewriting_api_key: SecretStr | None = Field(default=None, alias="API_KEY_REWRITING")
     rewriting_model_id: ModelId = Field(alias="REWRITING_MODEL")
-    rewriting_type: ProviderType = Field(alias="REWRITING_TYPE")
+    rewriting_provider: ProviderName = Field(alias="REWRITING_PROVIDER")
     generation_api_key: SecretStr | None = Field(default=None, alias="API_KEY_GENERATION")
     generation_model_id: ModelId = Field(alias="GENERATION_MODEL")
-    generation_type: ProviderType = Field(alias="GENERATION_TYPE")
+    generation_provider: ProviderName = Field(alias="GENERATION_PROVIDER")
 
     chunk_size_tokens: PositiveInt = 512
     chunk_overlap_tokens: NonNegativeInt = 64
@@ -88,10 +93,12 @@ class Settings(BaseModel):
 def load_settings() -> Settings:
     """Read only application variables, leaving other process settings untouched."""
     setting_names = {field.alias for field in Settings.model_fields.values()}
-    return Settings.model_validate(
-        {
-            key: value
-            for key, value in os.environ.items()
-            if key in setting_names or key.startswith(ENV_PREFIX)
-        }
-    )
+    values = {
+        key: value
+        for key, value in os.environ.items()
+        if key in setting_names or key.startswith(ENV_PREFIX)
+    }
+    for old_name, provider_name in LEGACY_PROVIDER_SETTINGS.items():
+        if old_name in os.environ:
+            values.setdefault(provider_name, os.environ[old_name])
+    return Settings.model_validate(values)
