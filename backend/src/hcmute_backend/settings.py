@@ -19,6 +19,7 @@ from sqlalchemy.exc import ArgumentError
 
 ENV_PREFIX = "HCMUTE_"
 ModelId = Annotated[str, Field(min_length=1, pattern=r"^\S+$")]
+ProviderType = Annotated[str, Field(min_length=1, pattern=r"^\S+$")]
 
 
 class Settings(BaseModel):
@@ -34,9 +35,15 @@ class Settings(BaseModel):
     )
 
     database_url: SecretStr
-    embedding_model_id: ModelId
-    rewriting_model_id: ModelId
-    generation_model_id: ModelId
+    embedding_api_key: SecretStr | None = Field(default=None, alias="API_KEY_EMBEDDING")
+    embedding_model_id: ModelId = Field(alias="EMBEDDING_MODEL")
+    embedding_type: ProviderType = Field(alias="EMBEDDING_TYPE")
+    rewriting_api_key: SecretStr | None = Field(default=None, alias="API_KEY_REWRITING")
+    rewriting_model_id: ModelId = Field(alias="REWRITING_MODEL")
+    rewriting_type: ProviderType = Field(alias="REWRITING_TYPE")
+    generation_api_key: SecretStr | None = Field(default=None, alias="API_KEY_GENERATION")
+    generation_model_id: ModelId = Field(alias="GENERATION_MODEL")
+    generation_type: ProviderType = Field(alias="GENERATION_TYPE")
 
     chunk_size_tokens: PositiveInt = 512
     chunk_overlap_tokens: NonNegativeInt = 64
@@ -45,6 +52,13 @@ class Settings(BaseModel):
     model_timeout_seconds: PositiveFloat = 30.0
     casual_session_quota_tokens: PositiveInt = 10_000
     registered_session_quota_tokens: PositiveInt = 50_000
+
+    @field_validator("embedding_api_key", "rewriting_api_key", "generation_api_key", mode="before")
+    @classmethod
+    def treat_blank_api_key_as_missing(cls, value: object) -> object:
+        if isinstance(value, str) and not value.strip():
+            return None
+        return value
 
     @field_validator("database_url")
     @classmethod
@@ -73,6 +87,11 @@ class Settings(BaseModel):
 
 def load_settings() -> Settings:
     """Read only application variables, leaving other process settings untouched."""
+    setting_names = {field.alias for field in Settings.model_fields.values()}
     return Settings.model_validate(
-        {key: value for key, value in os.environ.items() if key.startswith(ENV_PREFIX)}
+        {
+            key: value
+            for key, value in os.environ.items()
+            if key in setting_names or key.startswith(ENV_PREFIX)
+        }
     )
