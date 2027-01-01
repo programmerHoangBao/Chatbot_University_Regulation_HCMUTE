@@ -1,5 +1,5 @@
 -- Proposed PostgreSQL schema for design review. Apply to an empty database.
--- The vector dimension is a proposed baseline and must match the selected model.
+-- The vector dimension matches gemini-embedding-001 with 1,536 outputs.
 CREATE EXTENSION IF NOT EXISTS vector;
 
 -- PostgreSQL 17 lacks a native UUIDv7 generator. Keep the RFC variant and
@@ -14,7 +14,7 @@ $$;
 
 CREATE TABLE embedding_models (
     model_id text PRIMARY KEY,
-    dimensions integer NOT NULL CHECK (dimensions = 768)
+    dimensions integer NOT NULL CHECK (dimensions = 1536)
 );
 
 CREATE TABLE documents (
@@ -67,7 +67,7 @@ CREATE TABLE chunk_source_spans (
 CREATE TABLE chunk_embeddings (
     chunk_id uuid NOT NULL REFERENCES chunks(chunk_id),
     model_id text NOT NULL REFERENCES embedding_models(model_id),
-    embedding vector(768) NOT NULL,
+    embedding vector(1536) NOT NULL,
     PRIMARY KEY (chunk_id, model_id)
 );
 
