@@ -15,7 +15,7 @@ npm.cmd --prefix frontend ci
 
 The first command creates an ignored root `.env` from [the local template](.env.example) with separate random database passwords. It preserves an existing file. If one already exists, check that it defines the template variables. Keep this file private and retain it with the database volume.
 
-The model IDs are placeholders for local startup. The current health endpoint and question form make no model requests. Supply verified IDs before using live models. This workflow uses the root `.env` and leaves `backend/.env` untouched. Existing process variables take precedence.
+The model IDs and `LOCAL` provider types are placeholders for offline startup. Leave the three model API keys blank for this workflow. If you already have a root `.env`, migrate the model entries using the [backend settings guide](backend/README.md#application-settings). This workflow uses the root `.env` and leaves `backend/.env` untouched. Existing process variables take precedence.
 
 ### Start PostgreSQL and FastAPI
 

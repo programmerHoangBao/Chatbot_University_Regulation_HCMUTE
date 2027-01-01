@@ -23,9 +23,12 @@ def test_settings() -> Settings:
     return Settings.model_validate(
         {
             "HCMUTE_DATABASE_URL": "postgresql+psycopg://db.invalid/test",
-            "HCMUTE_EMBEDDING_MODEL_ID": "test-embedding",
-            "HCMUTE_REWRITING_MODEL_ID": "test-rewriting",
-            "HCMUTE_GENERATION_MODEL_ID": "test-generation",
+            "EMBEDDING_MODEL": "test-embedding",
+            "EMBEDDING_TYPE": "MOCK",
+            "REWRITING_MODEL": "test-rewriting",
+            "REWRITING_TYPE": "MOCK",
+            "GENERATION_MODEL": "test-generation",
+            "GENERATION_TYPE": "MOCK",
         }
     )
 
