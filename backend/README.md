@@ -12,7 +12,7 @@ Set-Location backend
 if (-not (Test-Path .env)) { Copy-Item .env.example .env }
 ```
 
-Set the database URL and all three model IDs in `.env` as described below. Start the API from `backend` with
+Set the database URL, model IDs, and provider types in `.env` as described below. Start the API from `backend` with
 
 ```powershell
 ./.venv/Scripts/python.exe -m uvicorn hcmute_backend.main:app --env-file .env --reload
@@ -37,11 +37,16 @@ FastAPI validates the environment at startup and stores the resulting settings o
 | Required variable | Value |
 | --- | --- |
 | `HCMUTE_DATABASE_URL` | PostgreSQL URL with a host and database name. Use `postgresql+psycopg://` for SQLAlchemy with psycopg 3 or `postgresql://` for a PostgreSQL DSN. Percent-encode special characters in credentials. |
-| `HCMUTE_EMBEDDING_MODEL_ID` | Embedding model shared by document indexing and query retrieval. |
-| `HCMUTE_REWRITING_MODEL_ID` | Model for rewriting follow-up questions. |
-| `HCMUTE_GENERATION_MODEL_ID` | Model for generating answers. |
 
-Supply nonblank model IDs without spaces. Verify model access and compatibility for the target environment before use. Startup validates the format locally and never substitutes a model. Keep credentials in the deployment environment or the ignored `.env` file.
+| Stage | Required model ID | Required provider type | Optional API key |
+| --- | --- | --- | --- |
+| Document indexing and query retrieval | `EMBEDDING_MODEL` | `EMBEDDING_TYPE` | `API_KEY_EMBEDDING` |
+| Rewriting follow-up questions | `REWRITING_MODEL` | `REWRITING_TYPE` | `API_KEY_REWRITING` |
+| Generating answers | `GENERATION_MODEL` | `GENERATION_TYPE` | `API_KEY_GENERATION` |
+
+Supply nonblank model IDs and provider types without spaces. For offline startup, use `LOCAL` for the provider types and placeholder model IDs. Leave the API keys blank. Store any credentials in the deployment environment or the ignored `.env` file. Startup validates the format locally.
+
+When migrating an existing `.env`, replace `HCMUTE_EMBEDDING_MODEL_ID`, `HCMUTE_REWRITING_MODEL_ID`, and `HCMUTE_GENERATION_MODEL_ID` with the new model settings and add a provider type for each stage.
 
 | Optional variable | Default | Constraint |
 | --- | ---: | --- |
