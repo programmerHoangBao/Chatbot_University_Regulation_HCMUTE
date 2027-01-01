@@ -24,11 +24,11 @@ def test_settings() -> Settings:
         {
             "HCMUTE_DATABASE_URL": "postgresql+psycopg://db.invalid/test",
             "EMBEDDING_MODEL": "test-embedding",
-            "EMBEDDING_TYPE": "MOCK",
+            "EMBEDDING_PROVIDER": "MOCK",
             "REWRITING_MODEL": "test-rewriting",
-            "REWRITING_TYPE": "MOCK",
+            "REWRITING_PROVIDER": "MOCK",
             "GENERATION_MODEL": "test-generation",
-            "GENERATION_TYPE": "MOCK",
+            "GENERATION_PROVIDER": "MOCK",
         }
     )
 
