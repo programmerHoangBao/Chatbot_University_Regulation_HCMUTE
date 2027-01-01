@@ -66,6 +66,8 @@ The [embedding adapter](src/hcmute_backend/embeddings.py) uses `EMBEDDING_PROVID
 
 Use `GeminiEmbeddingAdapter` as a context manager and supply the token counter used for embeddings. `embed_documents(passages)` sends a synthetic availability probe before consuming the supplied passages. To put the probe before extraction and chunking, the ingestion caller can supply those stages as a lazy iterable. Consume the returned vectors within the context manager. `embed_query(query)` embeds a search query using the same model. Both methods enforce the 2,048-token input limit and return normalized vectors with exactly 1,536 values. Provider failures include the HTTP status and sanitized error message when available.
 
+The [vector schema](../docs/design/database-schema.md#vector-storage-and-retrieval) uses the same 1,536 dimensions. Adapter tests run offline with mocked Gemini responses. Live Gemini availability, credential validity, and response dimensions are unverified.
+
 ## Service contracts
 
 Reusable typed records for document blocks, chunks, retrieval results, messages, citations, and usage events are defined in `src/hcmute_backend/contracts.py`. They validate source references, retrieval limits, and usage ownership while remaining independent of API routes and database persistence.
