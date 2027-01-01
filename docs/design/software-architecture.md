@@ -134,7 +134,7 @@ flowchart TB
 
 For local development, run the interface, API, worker and PostgreSQL as separate processes or containers. Store supplied PDFs in a configured local document directory. For production, deploy the static interface and API alongside a separately scheduled worker, persistent PostgreSQL and persistent document storage. Choose the hosting provider, resource sizes and backup procedures during deployment design. The API needs access to stored PDFs to resolve citations.
 
-Model IDs, token limits, request limits, output caps, pricing and caching support are environment-specific settings. Confirm provider availability and rates before deployment. Monitor request latency, failed stages, ingestion progress and stage-level usage. Retain enough operational context to investigate failures without recording unnecessary conversation content.
+The [backend settings](../../backend/README.md#application-settings) accept a separate provider type, model ID and optional API key for embedding, query rewriting and answer generation. Token limits, request limits, output caps, pricing and caching support are environment-specific settings. Confirm provider availability and rates before deployment. Monitor request latency, failed stages, ingestion progress and stage-level usage. Retain enough operational context to investigate failures without recording unnecessary conversation content.
 
 ## Architecture decisions
 

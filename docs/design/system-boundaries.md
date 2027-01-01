@@ -35,11 +35,11 @@ The API services may share one application process initially. Ingestion runs sep
 | Administrator | `GET /admin/usage?month=YYYY-MM` | Monthly stage totals and available estimated costs. |
 | Project operator | `POST /documents`, `POST /ingestion-runs`, `GET /ingestion-runs/{run_id}` | Document identity, ingestion progress and review or completion state. |
 
-All paths are relative to `/api/v1`. The account entry points and response schemas are defined in the API contract. Model settings, hosting, retention and the account confirmation method remain open decisions.
+All paths are relative to `/api/v1`. The account entry points and response schemas are defined in the API contract. The backend validates [per-stage model settings](../../backend/README.md#application-settings) at startup. Production model choices, hosting, retention and the account confirmation method remain open decisions.
 
 ## First end-to-end question
 
-The example question “Điều kiện dự thi là gì?” illustrates the flow. It makes no claim about the actual regulation. The normal path assumes an active validated index, a configured model and an available session allowance.
+The example question “Điều kiện dự thi là gì?” illustrates the flow. It makes no claim about the actual regulation. The normal path assumes an active validated index, configured models for the required stages and an available session allowance.
 
 ```mermaid
 sequenceDiagram
