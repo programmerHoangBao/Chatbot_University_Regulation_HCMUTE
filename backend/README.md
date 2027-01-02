@@ -135,3 +135,16 @@ Initialize [`SqlEmbeddingFailureStore`](src/hcmute_backend/embedding_failures.py
 For a terminal failure, `embed_chunk` records the run ID, chunk ID, failure category and any provider-specified retry deadline, then raises the error. It does not store passage text, vectors or provider error messages. Caller cancellation propagates without creating a failure record. Repeated failures for the same run and chunk update one record.
 
 On resumption, call `failure_store.list_failed(run_id, ready_only=True)` to exclude chunks whose retry deadline has not passed. Review non-transient failures before resubmitting. Load the original chunks by ID and reuse the same run ID. After a recovered result has been durably handled, call `failure_store.resolve(run_id, chunk_id)`. This keeps a chunk recoverable if the caller stops before committing the result. The failure store methods are synchronous, so call them outside the event loop or use `asyncio.to_thread`.
+
+## Store embedded chunks
+
+Start the local database using the [project setup](../README.md#start-postgresql-and-fastapi). On a fresh local database, apply the baseline in one transaction as the application user. Run this from the repository root.
+
+```powershell
+Get-Content -Raw -Encoding utf8 docs/design/database/schema.sql |
+    docker compose exec -T db sh -c 'PGPASSWORD="$LOCAL_APP_PASSWORD" psql -h 127.0.0.1 -U hcmute -d hcmute -v ON_ERROR_STOP=1 --single-transaction -f -'
+```
+
+For a database with existing application tables, see the [dimension and provenance upgrades](../docs/design/database-schema.md#vector-storage-and-retrieval). Set the engine's search path to include the application schema and the schema that contains pgvector. The local `hcmute` login uses `hcmute, public` by default.
+
+Construct [`PgVectorStore`](src/hcmute_backend/vector_store.py) with a PostgreSQL SQLAlchemy engine. Register the document and its staged version before calling `store.write(chunk)` with a populated `Chunk.embedding` and `Chunk.embedding_model`. The write validates the 1,536-dimensional vector and commits the chunk, source references and vector together. Use `store.get(chunk_id, model_id)` to load the stored record. Vector components are stored at float32 precision. This interface does not activate document versions or run similarity searches.

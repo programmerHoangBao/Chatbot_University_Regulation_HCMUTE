@@ -33,11 +33,15 @@ A document has many versions. The pair `(document_id, content_hash)` is unique, 
 
 Each chunk has a unique ordinal within its version. Its spans record a one-based PDF page and inclusive line start and end, with a section or subsection path. For example, a chunk crossing pages 8 and 9 has two span rows with the same chunk ID and different span numbers. The citation resolves through the chunk to its version and stored PDF. A citation with a span number identifies a specific range within that chunk.
 
+The optional `table_id` and ordered `source_block_ids` retain references from the extraction layout. These identifiers refer to the original document version. Apply the [additive provenance upgrade](database/upgrade-chunk-provenance.sql) before writing to a database initialized from the earlier schema. Existing records keep a null table ID and an empty source block list when that metadata was never saved.
+
 Line numbers must be reproducible for a given version. The convention for PDFs without printed line numbers remains open. Preserve referenced versions and their spans while citations need to resolve. Confirm the retention policy before implementing cleanup.
 
 ## Vector storage and retrieval
 
 The proposed baseline uses `vector(1536)` and a cosine HNSW index for `gemini-embedding-001` with 1,536 output dimensions. The model registry enforces the same dimension. Verify the configured model and live output before ingestion.
+
+The [vector store](../../backend/src/hcmute_backend/vector_store.py) writes the chunk, its ordered spans and the vector in one transaction. The version must already belong to the chunk's document. An identical write can be replayed. Conflicting metadata or a different vector for the same chunk and model configuration is rejected.
 
 Use the [baseline SQL](database/schema.sql) for a fresh database. If you already applied the earlier 768-dimensional design schema, run the [dimension upgrade](database/upgrade-embedding-dimensions.sql) with `psql -v ON_ERROR_STOP=1` and the original schema on the search path. The upgrade applies atomically and stops if the model registry contains records. For a populated index, regenerate the embeddings from the source passages in a separate 1,536-dimensional schema, validate retrieval, and then switch to it.
 
