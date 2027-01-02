@@ -31,6 +31,8 @@ erDiagram
         text content
         text section_path
         integer token_count
+        uuid table_id
+        uuid_array source_block_ids
     }
     CHUNK_SOURCE_SPANS {
         uuid chunk_id PK, FK
