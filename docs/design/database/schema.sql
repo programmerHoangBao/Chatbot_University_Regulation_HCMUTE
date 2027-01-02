@@ -51,6 +51,8 @@ CREATE TABLE chunks (
     content text NOT NULL,
     section_path text NOT NULL,
     token_count integer NOT NULL CHECK (token_count >= 0),
+    table_id uuid,
+    source_block_ids uuid[] NOT NULL DEFAULT '{}',
     UNIQUE (version_id, ordinal)
 );
 
