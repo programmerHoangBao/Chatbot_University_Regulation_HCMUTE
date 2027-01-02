@@ -71,3 +71,51 @@ Cross-component JSON examples are in `examples/service_contracts.json`. The samp
 Use `hcmute_backend.identifiers.new_id()` for new UUID primary keys. It generates UUIDv7 using Python's standard library on Python 3.14+ and `uuid-utils` on Python 3.11–3.13. Run the editable install above when updating an existing environment.
 
 New chunks, messages, usage events, PDF pages and extracted blocks allocate their own IDs when omitted. Pass existing IDs when loading records or retrying a write. Foreign keys and retrieval references always come from the referenced record. Keep provider model names, sequence numbers and citation labels in their existing formats.
+
+## Scheduling embedding requests
+
+The [scheduler](src/hcmute_backend/embedding_scheduler.py) accepts a token counter and an async consumer. It runs independently of application startup and model settings. The following offline example uses a temporary SQLite database and counts words as synthetic tokens.
+
+```python
+import asyncio
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+from sqlalchemy import create_engine
+
+from hcmute_backend.embedding_quota_store import SqlQuotaStore
+from hcmute_backend.embedding_scheduler import EmbeddingResult, EmbeddingScheduler, SchedulerLimits
+
+
+async def consume(text: str) -> EmbeddingResult[str]:
+    return EmbeddingResult(text.upper(), actual_tokens=len(text.split()))
+
+
+async def run(store: SqlQuotaStore) -> None:
+    scheduler = EmbeddingScheduler(
+        count_tokens=lambda text: len(text.split()),
+        store=store,
+        limits=SchedulerLimits(concurrency=2),
+    )
+    jobs = [scheduler.schedule(text, consume) for text in ("first job", "second job")]
+    print(await asyncio.gather(*jobs))
+
+
+with TemporaryDirectory() as directory:
+    engine = create_engine(f"sqlite:///{Path(directory) / 'quota.db'}")
+    try:
+        store = SqlQuotaStore(engine, scope="offline-example")
+        store.initialize()
+        asyncio.run(run(store))
+    finally:
+        engine.dispose()
+```
+
+For restart recovery, use a persistent database and a stable scope. Run `store.initialize()` once before starting workers to create `embedding_quotas` on a transactional PostgreSQL or file-backed SQLite engine. The [store](src/hcmute_backend/embedding_quota_store.py) saves the daily count and rolling reservations without input text or results. Schedulers sharing a scope must use the same limits and timezone. They share quotas across processes. FIFO admission, concurrency and queued jobs belong to one scheduler on one event loop. Only usage survives restarts.
+
+- `SchedulerLimits` defaults to one concurrent consumer, 15 starts and 250,000 tokens per rolling 60 seconds, and 500 starts per calendar day. Set `timezone` to a Python `tzinfo` object to change the midnight reset from UTC. Midnight leaves the rolling minute intact.
+- Supply a positive token estimate for the entire request. The scheduler waits automatically for capacity. An estimate above the minute budget raises `RequestTooLarge`. The consumer's `actual_tokens` replaces the reservation, including a reported zero. An overrun blocks further admissions until capacity returns. Missing counts, failures and cancellations after dispatch retain the estimate.
+- Use `asyncio.create_task(scheduler.schedule(...))` and cancel the task to withdraw a job. Cancelling before dispatch releases its reservation. Every dispatched attempt counts, including retries.
+- Raise `RetryableError` for temporary consumer failures. `RetryPolicy` defaults to three total attempts with a one-second initial delay that doubles up to 60 seconds. Retries rejoin the queue after backoff. Other exceptions propagate immediately. Waiting for local quota uses no retry attempts.
+
+From `backend`, run `python -m pytest --noconftest tests/test_embedding_scheduler.py` to test scheduling without loading the shared SDK fixtures.
