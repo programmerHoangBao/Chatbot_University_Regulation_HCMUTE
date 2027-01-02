@@ -6,6 +6,7 @@ import time
 from collections.abc import Awaitable, Callable
 from dataclasses import dataclass, field
 from datetime import UTC, date, datetime, timedelta, tzinfo
+from email.utils import parsedate_to_datetime
 from typing import Generic, Protocol, TypeVar
 
 from ._chunking import TokenCounter, count
@@ -47,6 +48,33 @@ class RetryPolicy:
 
 class RetryableError(Exception):
     """The consumer signals a transient failure. Other exceptions propagate."""
+
+    def __init__(
+        self, message: str = "", *, retry_after_seconds: float | None = None
+    ) -> None:
+        super().__init__(message)
+        if retry_after_seconds is not None and (
+            not math.isfinite(retry_after_seconds) or retry_after_seconds < 0
+        ):
+            raise ValueError("retry_after_seconds must be finite and nonnegative")
+        self.retry_after_seconds = retry_after_seconds
+
+
+def parse_retry_after(value: str | None, *, now: float | None = None) -> float | None:
+    """Read an HTTP Retry-After header as delta-seconds or an HTTP date."""
+    if value is None:
+        return None
+    value = value.strip()
+    if value.isascii() and value.isdecimal():
+        seconds = float(value)
+        return seconds if math.isfinite(seconds) else None
+    try:
+        date = parsedate_to_datetime(value)
+        if date.tzinfo is None:
+            date = date.replace(tzinfo=UTC)
+        return max(0.0, date.timestamp() - (time.time() if now is None else now))
+    except (ValueError, OverflowError, OSError):
+        return None
 
 
 class RequestTooLarge(ValueError):
@@ -174,15 +202,17 @@ class EmbeddingScheduler:
                 key = await self._admit(estimate)
                 try:
                     result = await consume(text)
-                except RetryableError:
-                    if attempt == self._retry.max_attempts:
+                except RetryableError as exc:
+                    retry_delay = max(delay, exc.retry_after_seconds or 0)
+                    # A shorter wait would violate the provider's minimum delay.
+                    if attempt == self._retry.max_attempts or retry_delay > self._retry.max_delay:
                         raise
                 else:
                     if result.actual_tokens is not None:
                         await self._record(key, result.actual_tokens)
                     return result.value
             # Retrying jobs rejoin the tail without occupying an execution slot.
-            await self._clock.wait(delay)
+            await self._clock.wait(retry_delay)
             attempt += 1
             delay = min(delay * 2, self._retry.max_delay)
 
