@@ -149,6 +149,21 @@ For a database with existing application tables, see the [dimension and provenan
 
 Construct [`PgVectorStore`](src/hcmute_backend/vector_store.py) with a PostgreSQL SQLAlchemy engine. Register the document and its staged version before calling `store.write(chunk)` with a populated `Chunk.embedding` and `Chunk.embedding_model`. The write validates the 1,536-dimensional vector and commits the chunk, source references and vector together. Use `store.get(chunk_id, model_id)` to load the stored record. Vector components are stored at float32 precision. This interface does not activate document versions or run similarity searches.
 
+### Verify vector search
+
+From the repository root, use the backend virtual environment and a local
+PostgreSQL database with the baseline schema applied as shown above.
+
+```powershell
+.\backend\.venv\Scripts\python.exe -X utf8 backend/examples/verify_vector_search.py --env-file .env
+```
+
+Omit `--env-file .env` if `HCMUTE_DATABASE_URL` is already set. The verification
+uses two Vietnamese queries with fixed synthetic vectors to check exact cosine
+ordering, exclusion of retired versions and other model IDs, and round trips
+for document, chunk, table and source span metadata. It rolls back its sample
+rows after each run. Model relevance and HNSW recall require separate evaluation.
+
 ## Index revised documents
 
 Register the document once, initialize the quota and failure stores, and construct [`IncrementalIndexer`](src/hcmute_backend/incremental_indexing.py) with the PostgreSQL engine, scheduler and failure store. Use it from an ingestion worker with an async embedding consumer. Allow at least two checkout slots if the worker and scheduler share an engine. One PostgreSQL connection holds a per-document advisory lock for the duration of indexing. The worker closes transactions before waiting for embeddings.
