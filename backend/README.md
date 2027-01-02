@@ -1,6 +1,6 @@
 # Backend setup
 
-The backend starts a minimal FastAPI application. Python 3.11 or newer is required. The dependency configuration includes PostgreSQL and Gemini client libraries for later integration. Startup does not connect to either service.
+The backend starts a minimal FastAPI application and requires Python 3.11 or newer. Application startup validates settings locally. Database connections and embedding requests belong to the operations that use them.
 
 From the repository root in PowerShell, run
 
@@ -59,6 +59,14 @@ When migrating an existing environment, rename `EMBEDDING_TYPE`, `REWRITING_TYPE
 | `HCMUTE_REGISTERED_SESSION_QUOTA_TOKENS` | 50,000 | Positive integer per session |
 
 Missing required values, invalid values and unknown `HCMUTE_` keys stop startup. Correct the named variables and restart. The session defaults follow FR-024. Chunking, retrieval and timeout defaults are starting values for tuning.
+
+## Gemini embedding adapter
+
+The [embedding adapter](src/hcmute_backend/embeddings.py) uses `EMBEDDING_PROVIDER=GEMINI`, `EMBEDDING_MODEL=gemini-embedding-001`, and `API_KEY_EMBEDDING`. Uvicorn loads the env file selected by `--env-file`. From the repository root, select `.env` or `backend/.env.local` as appropriate. See [Google's Gemini API eligibility requirements](https://ai.google.dev/gemini-api/terms#age-requirements) before using the service.
+
+Use `GeminiEmbeddingAdapter` as a context manager and supply the token counter used for embeddings. `embed_documents(passages)` sends a synthetic availability probe before consuming the supplied passages. To put the probe before extraction and chunking, the ingestion caller can supply those stages as a lazy iterable. Consume the returned vectors within the context manager. `embed_query(query)` embeds a search query using the same model. Both methods enforce the 2,048-token input limit and return normalized vectors with exactly 1,536 values. Provider failures include the HTTP status and sanitized error message when available.
+
+The [vector schema](../docs/design/database-schema.md#vector-storage-and-retrieval) uses the same 1,536 dimensions. Adapter tests run offline with mocked Gemini responses. Live Gemini availability, credential validity, and response dimensions are unverified.
 
 ## Service contracts
 

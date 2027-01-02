@@ -37,7 +37,9 @@ Line numbers must be reproducible for a given version. The convention for PDFs w
 
 ## Vector storage and retrieval
 
-The proposed baseline uses `vector(768)` and a cosine HNSW index. The dimension is an assumption to confirm against the selected embedding model before applying the schema. The model registry identifies the exact embedding configuration. A different dimension requires a schema change or a separate vector table and index.
+The proposed baseline uses `vector(1536)` and a cosine HNSW index for `gemini-embedding-001` with 1,536 output dimensions. The model registry enforces the same dimension. Verify the configured model and live output before ingestion.
+
+Use the [baseline SQL](database/schema.sql) for a fresh database. If you already applied the earlier 768-dimensional design schema, run the [dimension upgrade](database/upgrade-embedding-dimensions.sql) with `psql -v ON_ERROR_STOP=1` and the original schema on the search path. The upgrade applies atomically and stops if the model registry contains records. For a populated index, regenerate the embeddings from the source passages in a separate 1,536-dimensional schema, validate retrieval, and then switch to it.
 
 Retrieval selects chunks belonging to each document's active validated version and joins embeddings for that version's selected model. The initial corpus uses one shared embedding configuration across active versions. Embed the query with that configuration, rank by cosine distance and return at most the configured Top-K with the chunk's source spans. When changing models, prepare embeddings for the corpus and switch the selected configuration together after validation. Never compare vectors from different model configurations.
 
@@ -61,4 +63,4 @@ The schema adds indexes for session history by user and creation time, citations
 
 Before implementation, apply the proposed SQL to a disposable PostgreSQL instance with pgvector available. Exercise duplicate fingerprints, invalid page and line ranges, mismatched citation spans, missing usage owners and vector dimension mismatches. Test version activation and retrieval with staged and validated versions. Compare approximate results with exact Top-K and verify source references against representative PDFs.
 
-Confirm the PostgreSQL and pgvector versions, embedding dimension and model configuration, PDF line convention, retention policy and expected data volumes. Plan migrations and backups for the selected deployment environment.
+Confirm the PostgreSQL and pgvector versions, live model output, PDF line convention, retention policy and expected data volumes. Plan migrations and backups for the selected deployment environment.

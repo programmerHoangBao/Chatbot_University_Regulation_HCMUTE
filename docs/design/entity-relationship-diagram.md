@@ -125,11 +125,11 @@ erDiagram
 
 - A document can have many versions and select at most one active version. The SQL composite foreign key `(document_id, active_version_id)` requires the active version to belong to the same document. The application checks that the selected version is validated.
 - A version contains chunks and can have multiple ingestion runs. Each chunk has ordered spans identified by `(chunk_id, span_no)`. The page and inclusive line range locate the passage within the version's PDF. The application checks that every activated chunk has usable spans.
-- A chunk can have embeddings for multiple model configurations. `(chunk_id, model_id)` identifies each vector. The version's optional model reference selects the configuration used for retrieval. The proposed vector dimension is 768.
+- A chunk can have embeddings for multiple model configurations that produce 1,536 dimensions. `(chunk_id, model_id)` identifies each vector. The version's optional model reference selects the configuration used for retrieval.
 - An account can own many sessions. A casual session has no account. A session contains ordered messages, with `(session_id, sequence_no)` unique. Administrator chat policy remains open.
 - A message can have many citations. Each citation references one chunk and may identify a specific span through `(chunk_id, span_no)`. The application checks that citations support an assistant answer.
 - A usage event belongs to exactly one session or ingestion run. The SQL check connects indexing events to runs and chat events to sessions. Token counts and costs can be absent when unavailable.
 
 ## Reconciliation with the schema
 
-The diagram includes all 12 tables. The SQL defines column nullability, allowed values, uniqueness, indexes and the exact composite foreign keys. `vector` in the diagram represents `vector(768)` in SQL. The embedding dimension and provider configuration remain proposed choices. Review both files together whenever the schema changes.
+The diagram includes all 12 tables. The SQL defines column nullability, allowed values, uniqueness, indexes and the exact composite foreign keys. `vector` in the diagram represents `vector(1536)` in SQL. Review both files together whenever the schema changes.
