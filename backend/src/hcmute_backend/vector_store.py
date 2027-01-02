@@ -86,13 +86,35 @@ def _serialize_vector(chunk: Chunk) -> str:
     return json.dumps(stored.tolist(), allow_nan=False, separators=(",", ":"))
 
 
-def _read_chunk(connection: Connection, chunk_id: UUID) -> Chunk | None:
+def read_chunk_metadata(connection: Connection, chunk_id: UUID) -> Chunk | None:
+    """Load a chunk and its source spans without loading an embedding."""
     params = {"chunk_id": chunk_id}
     row = connection.execute(_READ_CHUNK, params).mappings().one_or_none()
     if row is None:
         return None
     spans = connection.execute(_READ_SPANS, params).mappings()
     return Chunk.model_validate({**row, "source_spans": [dict(span) for span in spans]})
+
+
+def write_chunk_metadata(connection: Connection, chunk: Chunk) -> None:
+    """Stage metadata in the caller's transaction, including before embedding succeeds."""
+    params = chunk.model_dump(exclude={"embedding", "embedding_model", "source_spans"})
+    params["source_block_ids"] = list(chunk.source_block_ids)
+    if connection.execute(_INSERT_CHUNK, params).scalar_one_or_none() is None:
+        existing = read_chunk_metadata(connection, chunk.chunk_id)
+        if existing is None:
+            raise VectorStorageError("The version must belong to the chunk's document")
+        if existing != chunk.model_copy(update={"embedding": None, "embedding_model": None}):
+            raise VectorStorageError(f"Stored metadata differs for chunk {chunk.chunk_id}")
+        return
+
+    connection.execute(
+        _INSERT_SPAN,
+        [
+            {"chunk_id": chunk.chunk_id, "span_no": index, **span.model_dump()}
+            for index, span in enumerate(chunk.source_spans, start=1)
+        ],
+    )
 
 
 class PgVectorStore:
@@ -110,29 +132,11 @@ class PgVectorStore:
         if model_id is None or not model_id.strip():
             raise VectorStorageError("An embedding model ID is required")
         vector = _serialize_vector(chunk)
-        params = chunk.model_dump(exclude={"embedding", "embedding_model", "source_spans"})
-        params["source_block_ids"] = list(chunk.source_block_ids)
         model = {"model_id": model_id, "dimensions": VECTOR_DIMENSIONS}
         embedding = {"chunk_id": chunk.chunk_id, "model_id": model_id, "vector": vector}
 
         with self._engine.begin() as connection:
-            if connection.execute(_INSERT_CHUNK, params).scalar_one_or_none() is None:
-                existing = _read_chunk(connection, chunk.chunk_id)
-                if existing is None:
-                    raise VectorStorageError("The version must belong to the chunk's document")
-                if existing != chunk.model_copy(update={"embedding": None, "embedding_model": None}):
-                    raise VectorStorageError(
-                        f"Stored metadata differs for chunk {chunk.chunk_id}"
-                    )
-            else:
-                connection.execute(
-                    _INSERT_SPAN,
-                    [
-                        {"chunk_id": chunk.chunk_id, "span_no": index, **span.model_dump()}
-                        for index, span in enumerate(chunk.source_spans, start=1)
-                    ],
-                )
-
+            write_chunk_metadata(connection, chunk)
             connection.execute(_REGISTER_MODEL, model)
             if connection.execute(_MODEL_DIMENSIONS, model).scalar_one() != VECTOR_DIMENSIONS:
                 raise VectorStorageError("The registered model has incompatible dimensions")
@@ -150,7 +154,7 @@ class PgVectorStore:
             ).scalar_one_or_none()
             if vector is None:
                 return None
-            chunk = _read_chunk(connection, chunk_id)
+            chunk = read_chunk_metadata(connection, chunk_id)
             if chunk is None:
                 raise VectorStorageError("A stored embedding has no matching chunk")
             return Chunk.model_validate(
